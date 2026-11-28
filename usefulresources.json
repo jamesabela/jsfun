@@ -1,7 +1,7 @@
 {
   "$schema": "./usefulresources.schema.json",
   "version": "1.0.0",
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-11-29",
   "topics": [
     {
       "id": "general",
@@ -563,6 +563,20 @@
           "author": "Mark Anderson",
           "tutorialVideo": null,
           "isExternal": true
+        },
+        {
+          "title": "It’s Working as Intended: The Uncomfortable Truth About AI",
+          "url": "https://readysetcompute.com/its-working-as-intended-the-uncomfortable-truth-about-ai/",
+          "desc": "Critical article examining how LLM shortcuts, biases, and limitations stem from how AI systems are engineered and monetised — sparking discussion on AI literacy, ethics, and society.",
+          "tag": "iGCSE / A-Level / Teacher Tool",
+          "topics": [
+            "computing",
+            "social_sciences"
+          ],
+          "author": "ReadySetCompute",
+          "tutorialVideo": null,
+          "isExternal": true,
+          "dateAdded": "2026-11-29"
         }
       ]
     },
@@ -3243,6 +3257,20 @@
             "author": "Mark Anderson",
             "tutorialVideo": null,
             "isExternal": true
+          },
+          {
+            "title": "It’s Working as Intended: The Uncomfortable Truth About AI",
+            "url": "https://readysetcompute.com/its-working-as-intended-the-uncomfortable-truth-about-ai/",
+            "desc": "Critical article examining how LLM shortcuts, biases, and limitations stem from how AI systems are engineered and monetised — sparking discussion on AI literacy, ethics, and society.",
+            "tag": "iGCSE / A-Level / Teacher Tool",
+            "topics": [
+              "computing",
+              "social_sciences"
+            ],
+            "author": "ReadySetCompute",
+            "tutorialVideo": null,
+            "isExternal": true,
+            "dateAdded": "2026-11-29"
           }
         ]
       },
@@ -5315,6 +5343,27 @@
             "author": null,
             "tutorialVideo": null,
             "isExternal": true
+          }
+        ]
+      },
+      {
+        "category": "Policies & AI Governance",
+        "description": "Institutional guidance, AI policy frameworks, and school leadership strategies.",
+        "tutorialVideo": null,
+        "tools": [
+          {
+            "title": "It’s Working as Intended: The Uncomfortable Truth About AI",
+            "url": "https://readysetcompute.com/its-working-as-intended-the-uncomfortable-truth-about-ai/",
+            "desc": "Critical article examining how LLM shortcuts, biases, and limitations stem from how AI systems are engineered and monetised — sparking discussion on AI literacy, ethics, and society.",
+            "tag": "iGCSE / A-Level / Teacher Tool",
+            "topics": [
+              "computing",
+              "social_sciences"
+            ],
+            "author": "ReadySetCompute",
+            "tutorialVideo": null,
+            "isExternal": true,
+            "dateAdded": "2026-11-29"
           }
         ]
       },
