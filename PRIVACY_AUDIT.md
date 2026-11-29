@@ -132,8 +132,8 @@ The analytics interface now distinguishes default-off from a saved choice and ex
 
 ## Update — 2026-11-30: `noai.html` (No-AI Research & Notes)
 
-- **External service:** `noai.duckduckgo.com` (user-initiated navigation in a new tab when a student submits a search) and any external source URLs the student chooses to log and open.
-- **Information sent:** The search query entered or launched by the user is sent to DuckDuckGo as a URL query parameter (`q=`) only when the user clicks to search; `no-referrer` is set on the page and `noopener noreferrer` on opened tabs.
-- **Content-bearing share links:** Teacher Setup encodes the research title, starting search query, and optional guiding questions into the URL query string (`title`, `q`, `prompts`), with a point-of-use warning not to include student names or personal data.
+- **External service:** `noai.duckduckgo.com` or `www.kiddle.co` (user-initiated navigation in a new tab when a student submits a search, depending on teacher selection), plus optional teacher-clicked links to `duckduckgo.com/duckduckgo-help-pages/...`, `classroom.google.com/share`, `teams.microsoft.com/share`, and any external source URLs a student chooses to log and open.
+- **Information sent:** The search query entered or launched by the user is sent to the selected search engine as a URL query parameter (`q=`) only when the user clicks to search; `no-referrer` is set on the page and `noopener noreferrer` on opened tabs.
+- **Content-bearing share links:** Teacher Setup encodes the research title, starting search query, optional engine (`engine=kiddle`), guiding questions, and feature toggles (`sources`, `notes`) into the URL query string, with a point-of-use warning not to include student names or personal data.
 - **Local storage:** Notes, search history, logged sources, and quiet reading-time totals are stored locally in the browser under task-scoped `jsfun_noai_v1_*` keys only; clearing a draft deletes only the active task key.
 - **Retention & risk:** DuckDuckGo and any third-party sites visited by the student operate under their own privacy policies and retention practices; no student work is sent to JSFun.

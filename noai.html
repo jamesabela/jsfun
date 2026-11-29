@@ -241,6 +241,7 @@
 
     input[type="text"],
     input[type="url"],
+    select,
     textarea {
       width: 100%;
       font-family: var(--sans);
@@ -276,6 +277,42 @@
       font-family: var(--mono);
       font-size: 0.82rem;
       background: #ffffff;
+    }
+
+    .lms-share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-classroom {
+      background: #137333;
+      color: #ffffff;
+      border-color: #137333;
+    }
+
+    .btn-classroom:hover {
+      background: #0f5c28;
+      border-color: #0f5c28;
+    }
+
+    .btn-teams {
+      background: #464775;
+      color: #ffffff;
+      border-color: #464775;
+    }
+
+    .btn-teams:hover {
+      background: #36375e;
+      border-color: #36375e;
+    }
+
+    .share-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
     }
 
     .admin-box {
@@ -712,6 +749,13 @@
         <input type="text" id="setupQuery" placeholder="e.g. solar wind energy pros cons UK">
       </div>
       <div class="setup-full">
+        <label class="field-label" for="setupEngine">Search Engine</label>
+        <select id="setupEngine">
+          <option value="ddg">DuckDuckGo (No AI) — noai.duckduckgo.com</option>
+          <option value="kiddle">Kiddle (Kid-Safe Visual Search) — www.kiddle.co</option>
+        </select>
+      </div>
+      <div class="setup-full">
         <label class="field-label" for="setupPrompts">Guiding Questions (optional — one per line)</label>
         <textarea id="setupPrompts" rows="2" placeholder="e.g. What are two reliable facts from your sources?&#10;Which source seemed most trustworthy and why?"></textarea>
       </div>
@@ -733,6 +777,21 @@
         <input type="text" id="shareUrlInput" class="share-url-input" readonly>
         <button type="button" id="copyShareBtn" class="btn btn-primary">📋 Copy Link</button>
         <button type="button" id="previewStudentBtn" class="btn">👀 Open Student View ↗</button>
+      </div>
+      <div class="lms-share-row">
+        <a id="classroomShareBtn" href="https://classroom.google.com/share" target="_blank" rel="noopener noreferrer" class="btn btn-classroom btn-sm">
+          <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+          </svg>
+          Share to Google Classroom
+        </a>
+        <a id="teamsShareBtn" href="https://teams.microsoft.com/share" target="_blank" rel="noopener noreferrer" class="btn btn-teams btn-sm">
+          <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.5 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-6.5-1a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5zM18 9h3a1.5 1.5 0 0 1 1.5 1.5V15a3.5 3.5 0 0 1-3.5 3.5h-.5V11A2 2 0 0 0 18 9zM8.5 9h7A1.5 1.5 0 0 1 17 10.5V16a5 5 0 0 1-10 0v-5.5A1.5 1.5 0 0 1 8.5 9zM2 7h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm2.2 2.5v1.3h1.3V15h1.4v-4.2h1.3V9.5h-4z"/>
+          </svg>
+          Share to Microsoft Teams
+        </a>
       </div>
       <p class="privacy-note">
         This share link stores the research title, starting search, and guiding questions directly in the URL. Do not include student names or personal information.
@@ -765,7 +824,7 @@
       <section class="card" aria-labelledby="searchHeading">
         <div class="card-head">
           <h2 id="searchHeading">🔍 Search Without AI</h2>
-          <span class="meta-muted">Powered by DuckDuckGo No-AI</span>
+          <span id="enginePoweredBy" class="meta-muted">Powered by DuckDuckGo No-AI</span>
         </div>
         <div id="searchPromptsBox" class="prompts-box" hidden>
           <h3>Guiding Questions</h3>
@@ -773,11 +832,11 @@
         </div>
         <form id="searchForm" class="search-form">
           <input type="text" id="searchInput" class="search-input" placeholder="Enter your search query…" aria-label="Search query" required>
-          <button type="submit" class="btn btn-primary">Search DuckDuckGo (No AI) ↗</button>
+          <button type="submit" id="searchSubmitBtn" class="btn btn-primary">Search DuckDuckGo (No AI) ↗</button>
         </form>
         <div class="search-subactions">
           <p class="privacy-note" style="margin:0;">
-            Opens in a new tab on <code>noai.duckduckgo.com</code>. Searches launched here are saved locally in your browser.
+            Opens in a new tab on <code id="engineDomainCode">noai.duckduckgo.com</code>. Searches launched here are saved locally in your browser.
           </p>
           <button type="button" id="resetQueryBtn" class="btn btn-sm btn-subtle" hidden>↺ Reset Start Search</button>
         </div>
@@ -868,6 +927,24 @@
   const STORAGE_PREFIX = 'jsfun_noai_v1_';
   const params = new URLSearchParams(window.location.search);
 
+  const ENGINES = {
+    ddg: {
+      name: 'DuckDuckGo (No-AI)',
+      poweredBy: 'Powered by DuckDuckGo No-AI',
+      buttonLabel: 'Search DuckDuckGo (No AI) ↗',
+      domain: 'noai.duckduckgo.com',
+      buildUrl: (q) => `https://noai.duckduckgo.com/?ia=web&origin=funnel_home_google&t=h_&q=${encodeURIComponent(q)}`
+    },
+    kiddle: {
+      name: 'Kiddle',
+      poweredBy: 'Powered by Kiddle',
+      buttonLabel: 'Search Kiddle ↗',
+      domain: 'www.kiddle.co',
+      buildUrl: (q) => `https://www.kiddle.co/s.php?q=${encodeURIComponent(q)}`
+    }
+  };
+
+  const rawEngine = (params.get('engine') || '').toLowerCase();
   let taskConfig = {
     title: (params.get('title') || '').trim(),
     startQuery: (params.get('q') || '').trim(),
@@ -875,12 +952,13 @@
       .split('\n')
       .map(s => s.trim())
       .filter(Boolean),
+    engine: rawEngine === 'kiddle' ? 'kiddle' : 'ddg',
     showSources: params.get('sources') === '1',
     showNotes: params.get('notes') === '1'
   };
 
   const hasStudentParams = Boolean(
-    taskConfig.title || taskConfig.startQuery || taskConfig.prompts.length || params.has('sources') || params.has('notes')
+    taskConfig.title || taskConfig.startQuery || taskConfig.prompts.length || params.has('engine') || params.has('sources') || params.has('notes')
   );
 
   function computeTaskKey() {
@@ -959,9 +1037,12 @@
     }
   }
 
-  function buildDuckDuckGoUrl(query) {
-    const q = encodeURIComponent(query.trim());
-    return `https://noai.duckduckgo.com/?ia=web&origin=funnel_home_google&t=h_&q=${q}`;
+  function getActiveEngine() {
+    return ENGINES[taskConfig.engine] || ENGINES.ddg;
+  }
+
+  function buildSearchUrl(query) {
+    return getActiveEngine().buildUrl(query.trim());
   }
 
   function safeHostname(urlStr) {
@@ -1090,9 +1171,16 @@
       mobileSearchTab.textContent = taskConfig.showSources ? '🔍 Search & Sources' : '🔍 Search';
     }
 
+    // Search engine UI
+    const eng = getActiveEngine();
+    document.getElementById('enginePoweredBy').textContent = eng.poweredBy;
+    document.getElementById('searchSubmitBtn').textContent = eng.buttonLabel;
+    document.getElementById('engineDomainCode').textContent = eng.domain;
+
     // Sync Teacher Setup inputs
     document.getElementById('setupTitle').value = taskConfig.title;
     document.getElementById('setupQuery').value = taskConfig.startQuery;
+    document.getElementById('setupEngine').value = taskConfig.engine;
     document.getElementById('setupPrompts').value = taskConfig.prompts.join('\n');
     document.getElementById('setupShowSources').checked = taskConfig.showSources;
     document.getElementById('setupShowNotes').checked = taskConfig.showNotes;
@@ -1104,6 +1192,7 @@
     url.search = '';
     const t = document.getElementById('setupTitle').value.trim();
     const q = document.getElementById('setupQuery').value.trim();
+    const engVal = document.getElementById('setupEngine').value;
     const p = document.getElementById('setupPrompts').value
       .split('\n')
       .map(s => s.trim())
@@ -1114,10 +1203,22 @@
 
     if (t) url.searchParams.set('title', t);
     if (q) url.searchParams.set('q', q);
+    if (engVal && engVal !== 'ddg') url.searchParams.set('engine', engVal);
     if (p) url.searchParams.set('prompts', p);
     if (showSources) url.searchParams.set('sources', '1');
     if (showNotes) url.searchParams.set('notes', '1');
-    document.getElementById('shareUrlInput').value = url.toString();
+    const shareUrl = url.toString();
+    document.getElementById('shareUrlInput').value = shareUrl;
+
+    const classroomBtn = document.getElementById('classroomShareBtn');
+    const teamsBtn = document.getElementById('teamsShareBtn');
+    const shareTitle = t || 'No-AI Research & Notes';
+    if (classroomBtn) {
+      classroomBtn.href = `https://classroom.google.com/share?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareTitle)}`;
+    }
+    if (teamsBtn) {
+      teamsBtn.href = `https://teams.microsoft.com/share?href=${encodeURIComponent(shareUrl)}`;
+    }
   }
 
   function renderSearches() {
@@ -1130,7 +1231,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'history-chip';
-      btn.title = 'Click to search again on DuckDuckGo (No AI)';
+      btn.title = `Click to search again on ${getActiveEngine().name}`;
 
       const qSpan = document.createElement('span');
       qSpan.textContent = entry.query;
@@ -1264,7 +1365,7 @@
     state.searches.push({ query: clean, time: new Date().toISOString() });
     saveState();
     renderSearches();
-    window.open(buildDuckDuckGoUrl(clean), '_blank', 'noopener,noreferrer');
+    window.open(buildSearchUrl(clean), '_blank', 'noopener,noreferrer');
   }
 
   function buildReportMarkdown() {
@@ -1299,7 +1400,7 @@
       lines.push('');
     }
 
-    lines.push('## DuckDuckGo (No-AI) Searches');
+    lines.push(`## ${getActiveEngine().name} Searches`);
     if (state.searches.length === 0) {
       lines.push('- None logged');
     } else {
@@ -1358,7 +1459,7 @@
     }
 
     const hSearches = document.createElement('h2');
-    hSearches.textContent = 'DuckDuckGo (No-AI) Searches';
+    hSearches.textContent = `${getActiveEngine().name} Searches`;
     const ulSearches = document.createElement('ul');
     if (state.searches.length === 0) {
       const li = document.createElement('li');
@@ -1456,7 +1557,7 @@
     document.getElementById(id).addEventListener('input', updateShareLink);
   });
 
-  ['setupShowSources', 'setupShowNotes'].forEach(id => {
+  ['setupEngine', 'setupShowSources', 'setupShowNotes'].forEach(id => {
     document.getElementById(id).addEventListener('change', updateShareLink);
   });
 
