@@ -278,6 +278,37 @@
       background: #ffffff;
     }
 
+    .admin-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .admin-box-text {
+      flex: 1 1 240px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .admin-box-text strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .admin-box-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .privacy-note {
       margin: 8px 0 0;
       font-size: 0.8rem;
@@ -706,6 +737,17 @@
       <p class="privacy-note">
         This share link stores the research title, starting search, and guiding questions directly in the URL. Do not include student names or personal information.
       </p>
+    </div>
+
+    <div class="admin-box">
+      <div class="admin-box-text">
+        <strong>🏫 Deploying across school devices?</strong>
+        Share DuckDuckGo’s official guides with your IT team to set up No-AI search school-wide.
+      </div>
+      <div class="admin-box-actions">
+        <a href="https://duckduckgo.com/duckduckgo-help-pages/get-duckduckgo/deploy-duckduckgo" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">DuckDuckGo IT Admin Guide ↗</a>
+        <a href="https://duckduckgo.com/duckduckgo-help-pages/ai-features/about-noaiduckduckgocom" target="_blank" rel="noopener noreferrer" class="btn btn-sm">About noai.duckduckgo.com ↗</a>
+      </div>
     </div>
   </section>
 
