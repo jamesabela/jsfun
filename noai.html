@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No-AI Research &amp; Notes</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #dbe3ee;
+      --text: #1e293b;
+      --muted: #5b6b7f;
+      --accent: #0f766e;
+      --accent-hover: #0d5f59;
+      --accent-soft: #e6f6f4;
+      --indigo: #3730a3;
+      --indigo-soft: #eef2ff;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #bcc8d8;
+    }
+
+    .btn:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(15, 118, 110, 0.35);
+      outline-offset: 1px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-subtle {
+      background: var(--surface-soft);
+      border-color: transparent;
+    }
+
+    .btn-subtle:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: var(--danger-soft);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+      flex: 1;
+    }
+
+    /* Teacher Setup Panel */
+    .setup-panel {
+      background: var(--surface);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin: 12px auto 20px;
+      max-width: 780px;
+      box-shadow: var(--shadow);
+    }
+
+    .setup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .setup-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .setup-full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 760px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .share-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--indigo-soft);
+      border: 1px solid #c7d2fe;
+    }
+
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .share-url-input {
+      flex: 1 1 280px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: #ffffff;
+    }
+
+    .privacy-note {
+      margin: 8px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Mobile Tab Switcher */
+    .mobile-tabs {
+      display: none;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-tab {
+      flex: 1;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .mobile-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Workspace Split Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .workspace.notes-collapsed {
+      grid-template-columns: 1fr;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .workspace.notes-collapsed .notes-pane {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .mobile-tabs {
+        display: flex;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .workspace[data-mobile-tab="search"] .notes-pane {
+        display: none;
+      }
+
+      .workspace[data-mobile-tab="notes"] .search-pane {
+        display: none;
+      }
+
+      #toggleNotesBtn {
+        display: none;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-muted {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Search Form */
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      font-size: 1rem;
+      padding: 11px 14px;
+    }
+
+    .search-subactions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Search History Chips */
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .history-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .history-chip:hover {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+    }
+
+    .history-time {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    /* Source Tracker */
+    .source-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .source-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .source-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fcfdff;
+    }
+
+    .source-item.is-reading {
+      border-color: #99f6e4;
+      background: #f4fbfa;
+    }
+
+    .source-main {
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .source-title-link {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-block;
+      word-break: break-word;
+    }
+
+    .source-title-link:hover {
+      text-decoration: underline;
+    }
+
+    .source-url {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .source-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .reading-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .source-item.is-reading .reading-badge {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .empty-msg {
+      margin: 6px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Notes Side Tab */
+    .notes-pane {
+      position: sticky;
+      top: 76px;
+    }
+
+    .prompts-box {
+      background: var(--indigo-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .prompts-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.84rem;
+      color: var(--indigo);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .prompts-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .notes-textarea {
+      min-height: 300px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .notes-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      text-align: center;
+      padding: 18px 16px 26px;
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer.site-footer a {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* Print / Save as PDF view */
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .topbar,
+      .setup-panel,
+      .mobile-tabs,
+      .workspace,
+      footer.site-footer {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+        max-width: 100%;
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .print-only h1 {
+        margin: 0 0 6px;
+        font-size: 18pt;
+      }
+
+      .print-only h2 {
+        margin: 18px 0 6px;
+        font-size: 13pt;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+      }
+
+      .print-only pre {
+        white-space: pre-wrap;
+        font-family: var(--sans);
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <span class="brand-badge">No-AI Search</span>
+      <h1 id="displayTitle" class="page-title">No-AI Research &amp; Notes</h1>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Teacher Setup Panel -->
+  <section id="setupPanel" class="setup-panel" aria-label="Teacher Setup">
+    <div class="setup-header">
+      <h2>⚙️ Teacher Setup</h2>
+    </div>
+    <div class="setup-grid">
+      <div>
+        <label class="field-label" for="setupTitle">Research Title</label>
+        <input type="text" id="setupTitle" placeholder="e.g. Impacts of Renewable Energy">
+      </div>
+      <div>
+        <label class="field-label" for="setupQuery">Starting Search Query</label>
+        <input type="text" id="setupQuery" placeholder="e.g. solar wind energy pros cons UK">
+      </div>
+      <div class="setup-full">
+        <label class="field-label" for="setupPrompts">Guiding Questions (optional — one per line)</label>
+        <textarea id="setupPrompts" rows="2" placeholder="e.g. What are two reliable facts from your sources?&#10;Which source seemed most trustworthy and why?"></textarea>
+      </div>
+      <div class="setup-full" style="display:flex;flex-wrap:wrap;gap:12px 24px;">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;color:var(--text);cursor:pointer;">
+          <input type="checkbox" id="setupShowSources" style="width:16px;height:16px;accent-color:var(--accent);">
+          Include Sources &amp; Reading Log
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;color:var(--text);cursor:pointer;">
+          <input type="checkbox" id="setupShowNotes" style="width:16px;height:16px;accent-color:var(--accent);">
+          Include Research Notes
+        </label>
+      </div>
+    </div>
+
+    <div class="share-box">
+      <label class="field-label" for="shareUrlInput" style="color: var(--indigo);">Shareable Student Link</label>
+      <div class="share-row">
+        <input type="text" id="shareUrlInput" class="share-url-input" readonly>
+        <button type="button" id="copyShareBtn" class="btn btn-primary">📋 Copy Link</button>
+        <button type="button" id="previewStudentBtn" class="btn">👀 Open Student View ↗</button>
+      </div>
+      <p class="privacy-note">
+        This share link stores the research title, starting search, and guiding questions directly in the URL. Do not include student names or personal information.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mobile View Switcher -->
+  <div id="mobileTabs" class="mobile-tabs" role="tablist" aria-label="Workspace sections">
+    <button type="button" id="mobileSearchTab" class="btn mobile-tab active" data-tab="search" role="tab" aria-selected="true">🔍 Search &amp; Sources</button>
+    <button type="button" class="btn mobile-tab" data-tab="notes" role="tab" aria-selected="false">📝 My Notes</button>
+  </div>
+
+  <!-- Main Two-Column Student Workspace -->
+  <div id="workspace" class="workspace" data-mobile-tab="search">
+    <!-- Left Pane: Search + Search History + Sources & Reading Time -->
+    <div class="search-pane">
+      <!-- No-AI Search Launcher -->
+      <section class="card" aria-labelledby="searchHeading">
+        <div class="card-head">
+          <h2 id="searchHeading">🔍 Search Without AI</h2>
+          <span class="meta-muted">Powered by DuckDuckGo No-AI</span>
+        </div>
+        <div id="searchPromptsBox" class="prompts-box" hidden>
+          <h3>Guiding Questions</h3>
+          <ul id="searchPromptsList"></ul>
+        </div>
+        <form id="searchForm" class="search-form">
+          <input type="text" id="searchInput" class="search-input" placeholder="Enter your search query…" aria-label="Search query" required>
+          <button type="submit" class="btn btn-primary">Search DuckDuckGo (No AI) ↗</button>
+        </form>
+        <div class="search-subactions">
+          <p class="privacy-note" style="margin:0;">
+            Opens in a new tab on <code>noai.duckduckgo.com</code>. Searches launched here are saved locally in your browser.
+          </p>
+          <button type="button" id="resetQueryBtn" class="btn btn-sm btn-subtle" hidden>↺ Reset Start Search</button>
+        </div>
+
+        <div id="historySection" style="margin-top:14px;">
+          <div class="meta-muted" style="font-weight:700;">Searches in this session:</div>
+          <div id="historyList" class="history-list"></div>
+          <p id="historyEmpty" class="empty-msg">No searches run yet. Run your first search above.</p>
+        </div>
+      </section>
+
+      <!-- Sources Visited & Quiet Reading Time Log -->
+      <section id="sourcesCard" class="card" aria-labelledby="sourcesHeading">
+        <div class="card-head">
+          <h2 id="sourcesHeading">📚 Sources &amp; Reading Log</h2>
+          <span id="totalReadingLabel" class="meta-muted">Total reading time: 0s</span>
+        </div>
+        <p class="meta-muted" style="margin:0 0 12px;">
+          Paste a website you find to log it. Clicking a saved source opens it in a new tab and quietly records how long you spend reading it when you return.
+        </p>
+
+        <form id="sourceForm" class="source-form">
+          <input type="url" id="sourceUrlInput" placeholder="https://example.org/article" aria-label="Website URL" required>
+          <input type="text" id="sourceTitleInput" placeholder="Optional page title" aria-label="Optional page title">
+          <button type="submit" class="btn btn-primary">+ Log &amp; Open</button>
+        </form>
+
+        <ul id="sourceList" class="source-list"></ul>
+        <p id="sourcesEmpty" class="empty-msg">No sources logged yet. Paste a link you are reading to keep track of your sources and reading time.</p>
+
+        <div id="sourcesOnlyExportBar" class="export-bar" hidden>
+          <button type="button" id="srcPrintBtn" class="btn btn-sm btn-primary">🖨️ Print / PDF</button>
+          <button type="button" id="srcCopyBtn" class="btn btn-sm">📋 Copy Log</button>
+          <button type="button" id="srcMdBtn" class="btn btn-sm">⬇️ .md</button>
+          <button type="button" id="srcTxtBtn" class="btn btn-sm">⬇️ .txt</button>
+          <button type="button" id="srcClearBtn" class="btn btn-sm btn-danger" style="margin-left:auto;">🗑️ Clear Log</button>
+        </div>
+        <div id="srcExportFeedback" class="toast" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- Right Pane: Notes Side Tab -->
+    <aside id="notesPane" class="notes-pane" aria-labelledby="notesHeading">
+      <section class="card">
+        <div class="card-head">
+          <h2 id="notesHeading">📝 Research Notes</h2>
+          <span id="saveIndicator" class="meta-muted">Saved locally</span>
+        </div>
+
+        <div id="promptsBox" class="prompts-box" hidden>
+          <h3>Guiding Questions</h3>
+          <ul id="promptsList"></ul>
+        </div>
+
+        <textarea id="notesInput" class="notes-textarea" placeholder="Write your findings, key facts, and own thoughts here…"></textarea>
+
+        <div class="notes-status">
+          <span id="wordCountLabel">0 words</span>
+          <span id="sessionTimeLabel">Page time: 0m</span>
+        </div>
+
+        <div class="export-bar">
+          <button type="button" id="printBtn" class="btn btn-sm btn-primary">🖨️ Print / PDF</button>
+          <button type="button" id="copyReportBtn" class="btn btn-sm">📋 Copy Report</button>
+          <button type="button" id="downloadMdBtn" class="btn btn-sm">⬇️ .md</button>
+          <button type="button" id="downloadTxtBtn" class="btn btn-sm">⬇️ .txt</button>
+          <button type="button" id="clearDraftBtn" class="btn btn-sm btn-danger" style="margin-left:auto;">🗑️ Clear Draft</button>
+        </div>
+        <div id="exportFeedback" class="toast" role="status" aria-live="polite"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Printable Report View -->
+  <article id="printReport" class="print-only" aria-hidden="true"></article>
+</main>
+
+<footer class="site-footer">
+  <p style="margin:6px 0;">
+    Made with ❤️ for better thinking. If it helped you, support the project.
+    <a href="https://wise.com/pay/me/jamesphilipj" target="_blank" rel="noopener noreferrer"><strong>Buy me a tea</strong></a>.
+  </p>
+  <p style="margin:6px 0;"><a href="privacy.html">Privacy Notice</a></p>
+</footer>
+
+<script>
+  // --- Configuration & URL Parsing ---
+  const STORAGE_PREFIX = 'jsfun_noai_v1_';
+  const params = new URLSearchParams(window.location.search);
+
+  let taskConfig = {
+    title: (params.get('title') || '').trim(),
+    startQuery: (params.get('q') || '').trim(),
+    prompts: (params.get('prompts') || '')
+      .split('\n')
+      .map(s => s.trim())
+      .filter(Boolean),
+    showSources: params.get('sources') === '1',
+    showNotes: params.get('notes') === '1'
+  };
+
+  const hasStudentParams = Boolean(
+    taskConfig.title || taskConfig.startQuery || taskConfig.prompts.length || params.has('sources') || params.has('notes')
+  );
+
+  function computeTaskKey() {
+    const raw = `${taskConfig.title}|${taskConfig.startQuery}`.toLowerCase() || 'default';
+    let hash = 0;
+    for (let i = 0; i < raw.length; i++) {
+      hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+      hash |= 0;
+    }
+    return STORAGE_PREFIX + Math.abs(hash).toString(36);
+  }
+
+  let storageKey = computeTaskKey();
+
+  // Local student workspace state
+  let state = {
+    notes: '',
+    searches: [],        // { query, time }
+    sources: [],         // { id, url, title, seconds, addedAt }
+    pageSeconds: 0,      // quiet elapsed time spent on this research page
+    activeSourceId: null,
+    activeStartedAt: null
+  };
+
+  function loadState() {
+    storageKey = computeTaskKey();
+    state = {
+      notes: '',
+      searches: [],
+      sources: [],
+      pageSeconds: 0,
+      activeSourceId: null,
+      activeStartedAt: null
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved && typeof saved === 'object') {
+        state.notes = typeof saved.notes === 'string' ? saved.notes : '';
+        state.searches = Array.isArray(saved.searches) ? saved.searches : [];
+        state.sources = Array.isArray(saved.sources) ? saved.sources : [];
+        state.pageSeconds = Number.isFinite(saved.pageSeconds) ? saved.pageSeconds : 0;
+        state.activeSourceId = saved.activeSourceId || null;
+        state.activeStartedAt = Number.isFinite(saved.activeStartedAt) ? saved.activeStartedAt : null;
+      }
+    } catch (err) {
+      // Ignore storage read errors
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      const ind = document.getElementById('saveIndicator');
+      if (ind) ind.textContent = 'Saved locally';
+    } catch (err) {
+      // Ignore quota/private mode errors
+    }
+  }
+
+  // --- Formatting Helpers ---
+  function formatDuration(totalSeconds) {
+    const s = Math.max(0, Math.round(totalSeconds));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    if (hrs > 0) return `${hrs}h ${mins}m`;
+    if (mins > 0) return `${mins}m ${secs}s`;
+    return `${secs}s`;
+  }
+
+  function formatTimeShort(iso) {
+    try {
+      return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } catch {
+      return '';
+    }
+  }
+
+  function buildDuckDuckGoUrl(query) {
+    const q = encodeURIComponent(query.trim());
+    return `https://noai.duckduckgo.com/?ia=web&origin=funnel_home_google&t=h_&q=${q}`;
+  }
+
+  function safeHostname(urlStr) {
+    try {
+      return new URL(urlStr).hostname.replace(/^www\./, '');
+    } catch {
+      return urlStr;
+    }
+  }
+
+  function normalizeUrl(input) {
+    const trimmed = input.trim();
+    if (!trimmed) return null;
+    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    try {
+      const parsed = new URL(candidate);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+      return parsed.href;
+    } catch {
+      return null;
+    }
+  }
+
+  // --- Quiet Reading-Time Tracking ---
+  // Counts elapsed time spent reading a logged source when switching away and returning,
+  // plus quiet time spent on this research page while visible.
+  let pageVisibleSince = document.visibilityState === 'visible' ? Date.now() : null;
+
+  function flushActiveReadingTime() {
+    if (!state.activeSourceId || !state.activeStartedAt) return;
+    const elapsedSec = Math.floor((Date.now() - state.activeStartedAt) / 1000);
+    // Cap any single away-block at 60 minutes to avoid overnight idle spikes
+    const capped = Math.min(Math.max(elapsedSec, 0), 3600);
+    const src = state.sources.find(s => s.id === state.activeSourceId);
+    if (src && capped > 0) {
+      src.seconds = (src.seconds || 0) + capped;
+    }
+    state.activeSourceId = null;
+    state.activeStartedAt = null;
+    saveState();
+    renderSources();
+  }
+
+  function flushPageTime() {
+    if (!pageVisibleSince) return;
+    const elapsedSec = Math.floor((Date.now() - pageVisibleSince) / 1000);
+    if (elapsedSec > 0) {
+      state.pageSeconds += Math.min(elapsedSec, 3600);
+      pageVisibleSince = Date.now();
+      saveState();
+      updateSessionTimeLabel();
+    }
+  }
+
+  function startReadingSource(sourceId) {
+    flushActiveReadingTime();
+    state.activeSourceId = sourceId;
+    state.activeStartedAt = Date.now();
+    saveState();
+    renderSources();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      flushPageTime();
+      pageVisibleSince = null;
+    } else {
+      pageVisibleSince = Date.now();
+      flushActiveReadingTime();
+    }
+  });
+
+  window.addEventListener('focus', () => {
+    flushActiveReadingTime();
+  });
+
+  // Quietly update page time every 30 seconds while active (no intrusive ticking seconds)
+  setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      flushPageTime();
+    }
+  }, 30000);
+
+  // --- UI Rendering ---
+  function applyTaskConfigToUI() {
+    const title = taskConfig.title || 'No-AI Research & Notes';
+    document.title = title;
+    document.getElementById('displayTitle').textContent = title;
+
+    const searchInput = document.getElementById('searchInput');
+    if (taskConfig.startQuery && !searchInput.value) {
+      searchInput.value = taskConfig.startQuery;
+    }
+    document.getElementById('resetQueryBtn').hidden = !taskConfig.startQuery;
+
+    // Guiding prompts (shown in Notes pane when Notes is enabled, or in Search card when Notes is off)
+    const promptsBox = document.getElementById('promptsBox');
+    const promptsList = document.getElementById('promptsList');
+    const searchPromptsBox = document.getElementById('searchPromptsBox');
+    const searchPromptsList = document.getElementById('searchPromptsList');
+    promptsList.innerHTML = '';
+    searchPromptsList.innerHTML = '';
+    if (taskConfig.prompts.length > 0) {
+      taskConfig.prompts.forEach(q => {
+        const li1 = document.createElement('li');
+        li1.textContent = q;
+        promptsList.appendChild(li1);
+        const li2 = document.createElement('li');
+        li2.textContent = q;
+        searchPromptsList.appendChild(li2);
+      });
+      promptsBox.hidden = !taskConfig.showNotes;
+      searchPromptsBox.hidden = taskConfig.showNotes;
+    } else {
+      promptsBox.hidden = true;
+      searchPromptsBox.hidden = true;
+    }
+
+    // Sources & Notes visibility
+    document.getElementById('sourcesCard').hidden = !taskConfig.showSources;
+    document.getElementById('notesPane').hidden = !taskConfig.showNotes;
+    document.getElementById('workspace').classList.toggle('notes-collapsed', !taskConfig.showNotes);
+    document.getElementById('sourcesOnlyExportBar').hidden = !(taskConfig.showSources && !taskConfig.showNotes);
+    const mobileSearchTab = document.getElementById('mobileSearchTab');
+    if (mobileSearchTab) {
+      mobileSearchTab.textContent = taskConfig.showSources ? '🔍 Search & Sources' : '🔍 Search';
+    }
+
+    // Sync Teacher Setup inputs
+    document.getElementById('setupTitle').value = taskConfig.title;
+    document.getElementById('setupQuery').value = taskConfig.startQuery;
+    document.getElementById('setupPrompts').value = taskConfig.prompts.join('\n');
+    document.getElementById('setupShowSources').checked = taskConfig.showSources;
+    document.getElementById('setupShowNotes').checked = taskConfig.showNotes;
+    updateShareLink();
+  }
+
+  function updateShareLink() {
+    const url = new URL(window.location.href);
+    url.search = '';
+    const t = document.getElementById('setupTitle').value.trim();
+    const q = document.getElementById('setupQuery').value.trim();
+    const p = document.getElementById('setupPrompts').value
+      .split('\n')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .join('\n');
+    const showSources = document.getElementById('setupShowSources').checked;
+    const showNotes = document.getElementById('setupShowNotes').checked;
+
+    if (t) url.searchParams.set('title', t);
+    if (q) url.searchParams.set('q', q);
+    if (p) url.searchParams.set('prompts', p);
+    if (showSources) url.searchParams.set('sources', '1');
+    if (showNotes) url.searchParams.set('notes', '1');
+    document.getElementById('shareUrlInput').value = url.toString();
+  }
+
+  function renderSearches() {
+    const list = document.getElementById('historyList');
+    const empty = document.getElementById('historyEmpty');
+    list.innerHTML = '';
+    empty.hidden = state.searches.length > 0;
+
+    state.searches.slice().reverse().forEach(entry => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'history-chip';
+      btn.title = 'Click to search again on DuckDuckGo (No AI)';
+
+      const qSpan = document.createElement('span');
+      qSpan.textContent = entry.query;
+      const tSpan = document.createElement('span');
+      tSpan.className = 'history-time';
+      tSpan.textContent = formatTimeShort(entry.time);
+
+      btn.append(qSpan, tSpan);
+      btn.addEventListener('click', () => {
+        document.getElementById('searchInput').value = entry.query;
+        launchSearch(entry.query);
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  function renderSources() {
+    const list = document.getElementById('sourceList');
+    const empty = document.getElementById('sourcesEmpty');
+    list.innerHTML = '';
+    empty.hidden = state.sources.length > 0;
+
+    let totalSecs = 0;
+    state.sources.forEach(src => {
+      totalSecs += src.seconds || 0;
+      const isReading = state.activeSourceId === src.id;
+
+      const li = document.createElement('li');
+      li.className = `source-item${isReading ? ' is-reading' : ''}`;
+
+      const main = document.createElement('div');
+      main.className = 'source-main';
+
+      const link = document.createElement('a');
+      link.className = 'source-title-link';
+      link.href = src.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = src.title || safeHostname(src.url);
+      link.addEventListener('click', () => startReadingSource(src.id));
+
+      const urlSpan = document.createElement('span');
+      urlSpan.className = 'source-url';
+      urlSpan.textContent = src.url;
+
+      main.append(link, urlSpan);
+
+      const controls = document.createElement('div');
+      controls.className = 'source-controls';
+
+      const badge = document.createElement('span');
+      badge.className = 'reading-badge';
+      badge.title = 'Time spent reading this source';
+      badge.textContent = isReading
+        ? `Reading · ${formatDuration(src.seconds || 0)}`
+        : formatDuration(src.seconds || 0);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-sm btn-subtle';
+      delBtn.textContent = '×';
+      delBtn.setAttribute('aria-label', `Remove ${src.title || src.url}`);
+      delBtn.addEventListener('click', () => {
+        if (state.activeSourceId === src.id) {
+          state.activeSourceId = null;
+          state.activeStartedAt = null;
+        }
+        state.sources = state.sources.filter(s => s.id !== src.id);
+        saveState();
+        renderSources();
+      });
+
+      if (taskConfig.showNotes) {
+        const citeBtn = document.createElement('button');
+        citeBtn.type = 'button';
+        citeBtn.className = 'btn btn-sm btn-subtle';
+        citeBtn.textContent = '+ Cite';
+        citeBtn.title = 'Insert this source into your notes';
+        citeBtn.addEventListener('click', () => {
+          const notesEl = document.getElementById('notesInput');
+          const label = src.title || safeHostname(src.url);
+          const snippet = `\n- Source: ${label} (${src.url})\n`;
+          notesEl.value = (notesEl.value ? notesEl.value.trimEnd() : '') + snippet;
+          state.notes = notesEl.value;
+          saveState();
+          updateWordCount();
+          showFeedback('Source cited in notes');
+        });
+        controls.append(badge, citeBtn, delBtn);
+      } else {
+        controls.append(badge, delBtn);
+      }
+      li.append(main, controls);
+      list.appendChild(li);
+    });
+
+    document.getElementById('totalReadingLabel').textContent = `Total reading time: ${formatDuration(totalSecs)}`;
+  }
+
+  function updateWordCount() {
+    const text = document.getElementById('notesInput').value.trim();
+    const words = text ? text.split(/\s+/).length : 0;
+    document.getElementById('wordCountLabel').textContent = `${words} word${words === 1 ? '' : 's'}`;
+  }
+
+  function updateSessionTimeLabel() {
+    const mins = Math.floor((state.pageSeconds || 0) / 60);
+    document.getElementById('sessionTimeLabel').textContent = `Page time: ${mins}m`;
+  }
+
+  let feedbackTimer = null;
+  function showFeedback(msg) {
+    const ids = ['exportFeedback', 'srcExportFeedback'];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = msg;
+    });
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = '';
+      });
+    }, 2600);
+  }
+
+  // --- Actions ---
+  function launchSearch(query) {
+    const clean = query.trim();
+    if (!clean) return;
+    state.searches.push({ query: clean, time: new Date().toISOString() });
+    saveState();
+    renderSearches();
+    window.open(buildDuckDuckGoUrl(clean), '_blank', 'noopener,noreferrer');
+  }
+
+  function buildReportMarkdown() {
+    flushPageTime();
+    flushActiveReadingTime();
+    const title = taskConfig.title || 'No-AI Research & Notes';
+    const lines = [];
+    lines.push(`# ${title}`);
+    lines.push(`Date: ${new Date().toLocaleDateString()}`);
+    lines.push(`Time on research page: ${formatDuration(state.pageSeconds || 0)}`);
+    lines.push('');
+
+    if (taskConfig.showNotes) {
+      lines.push('## Notes');
+      lines.push(state.notes.trim() || '(No notes written yet)');
+      lines.push('');
+    }
+
+    if (taskConfig.showSources) {
+      lines.push('## Sources Visited & Reading Time');
+      if (state.sources.length === 0) {
+        lines.push('- None logged');
+      } else {
+        let total = 0;
+        state.sources.forEach(src => {
+          total += src.seconds || 0;
+          const label = src.title || safeHostname(src.url);
+          lines.push(`- ${label} — ${src.url} (Reading time: ${formatDuration(src.seconds || 0)})`);
+        });
+        lines.push(`- **Total reading time:** ${formatDuration(total)}`);
+      }
+      lines.push('');
+    }
+
+    lines.push('## DuckDuckGo (No-AI) Searches');
+    if (state.searches.length === 0) {
+      lines.push('- None logged');
+    } else {
+      state.searches.forEach(s => {
+        lines.push(`- "${s.query}" (${formatTimeShort(s.time)})`);
+      });
+    }
+
+    return lines.join('\n');
+  }
+
+  function populatePrintView() {
+    flushPageTime();
+    flushActiveReadingTime();
+    const container = document.getElementById('printReport');
+    container.innerHTML = '';
+
+    const h1 = document.createElement('h1');
+    h1.textContent = taskConfig.title || 'No-AI Research & Notes';
+    const totalReadingSecs = state.sources.reduce((sum, s) => sum + (s.seconds || 0), 0);
+    const meta = document.createElement('p');
+    meta.textContent = taskConfig.showSources
+      ? `Date: ${new Date().toLocaleDateString()} · Time on research page: ${formatDuration(state.pageSeconds || 0)} · Total source reading time: ${formatDuration(totalReadingSecs)}`
+      : `Date: ${new Date().toLocaleDateString()} · Time on research page: ${formatDuration(state.pageSeconds || 0)}`;
+
+    container.append(h1, meta);
+
+    if (taskConfig.showNotes) {
+      const hNotes = document.createElement('h2');
+      hNotes.textContent = 'Research Notes';
+      const preNotes = document.createElement('pre');
+      preNotes.textContent = state.notes.trim() || '(No notes written yet)';
+      container.append(hNotes, preNotes);
+    }
+
+    if (taskConfig.showSources) {
+      const hSources = document.createElement('h2');
+      hSources.textContent = 'Sources Visited & Reading Time';
+      const ulSources = document.createElement('ul');
+      if (state.sources.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'No sources logged';
+        ulSources.appendChild(li);
+      } else {
+        state.sources.forEach(src => {
+          const li = document.createElement('li');
+          li.textContent = `${src.title || safeHostname(src.url)} (${src.url}) — Reading time: ${formatDuration(src.seconds || 0)}`;
+          ulSources.appendChild(li);
+        });
+        const totalLi = document.createElement('li');
+        totalLi.style.fontWeight = '700';
+        totalLi.textContent = `Total reading time: ${formatDuration(totalReadingSecs)}`;
+        ulSources.appendChild(totalLi);
+      }
+      container.append(hSources, ulSources);
+    }
+
+    const hSearches = document.createElement('h2');
+    hSearches.textContent = 'DuckDuckGo (No-AI) Searches';
+    const ulSearches = document.createElement('ul');
+    if (state.searches.length === 0) {
+      const li = document.createElement('li');
+      li.textContent = 'No searches logged';
+      ulSearches.appendChild(li);
+    } else {
+      state.searches.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = `"${s.query}" (${formatTimeShort(s.time)})`;
+        ulSearches.appendChild(li);
+      });
+    }
+
+    container.append(hSearches, ulSearches);
+  }
+
+  function downloadFile(ext) {
+    const content = buildReportMarkdown();
+    const slug = (taskConfig.title || 'noai-research')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'noai-research';
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${slug}.${ext}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showFeedback(`Downloaded ${slug}.${ext}`);
+  }
+
+  // --- Event Listeners ---
+  document.getElementById('searchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    launchSearch(document.getElementById('searchInput').value);
+  });
+
+  document.getElementById('resetQueryBtn').addEventListener('click', () => {
+    document.getElementById('searchInput').value = taskConfig.startQuery;
+    document.getElementById('searchInput').focus();
+  });
+
+  document.getElementById('sourceForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rawUrl = document.getElementById('sourceUrlInput').value;
+    const normalized = normalizeUrl(rawUrl);
+    if (!normalized) {
+      showFeedback('Please enter a valid http:// or https:// URL');
+      return;
+    }
+    const rawTitle = document.getElementById('sourceTitleInput').value.trim();
+
+    let existing = state.sources.find(s => s.url === normalized);
+    if (!existing) {
+      existing = {
+        id: 'src_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        url: normalized,
+        title: rawTitle || safeHostname(normalized),
+        seconds: 0,
+        addedAt: new Date().toISOString()
+      };
+      state.sources.push(existing);
+    } else if (rawTitle) {
+      existing.title = rawTitle;
+    }
+
+    document.getElementById('sourceUrlInput').value = '';
+    document.getElementById('sourceTitleInput').value = '';
+
+    startReadingSource(existing.id);
+    window.open(existing.url, '_blank', 'noopener,noreferrer');
+  });
+
+  document.getElementById('notesInput').addEventListener('input', (e) => {
+    state.notes = e.target.value;
+    saveState();
+    updateWordCount();
+  });
+
+  // Teacher Setup vs Student View Mode
+  const setupPanel = document.getElementById('setupPanel');
+  const mobileTabs = document.getElementById('mobileTabs');
+  const workspace = document.getElementById('workspace');
+
+  function setSetupOpen(open) {
+    setupPanel.hidden = !open;
+    workspace.hidden = open;
+    mobileTabs.hidden = open || !taskConfig.showNotes;
+  }
+
+  ['setupTitle', 'setupQuery', 'setupPrompts'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateShareLink);
+  });
+
+  ['setupShowSources', 'setupShowNotes'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateShareLink);
+  });
+
+  document.getElementById('copyShareBtn').addEventListener('click', async () => {
+    const shareVal = document.getElementById('shareUrlInput').value;
+    try {
+      await navigator.clipboard.writeText(shareVal);
+      document.getElementById('copyShareBtn').textContent = '✔ Copied!';
+      setTimeout(() => {
+        document.getElementById('copyShareBtn').textContent = '📋 Copy Link';
+      }, 1800);
+    } catch {
+      document.getElementById('shareUrlInput').select();
+      document.execCommand('copy');
+    }
+  });
+
+  document.getElementById('previewStudentBtn').addEventListener('click', () => {
+    updateShareLink();
+    const shareUrl = document.getElementById('shareUrlInput').value;
+    window.open(shareUrl, '_blank', 'noopener,noreferrer');
+  });
+
+  // Mobile Tabs
+  document.querySelectorAll('.mobile-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      workspace.dataset.mobileTab = target;
+      document.querySelectorAll('.mobile-tab').forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+    });
+  });
+
+  // Export & Clear Buttons (Notes pane + Sources-only bar)
+  function handlePrint() {
+    populatePrintView();
+    window.print();
+  }
+
+  async function handleCopyReport() {
+    const report = buildReportMarkdown();
+    try {
+      await navigator.clipboard.writeText(report);
+      showFeedback('Report copied to clipboard');
+    } catch {
+      showFeedback('Could not access clipboard — try Download');
+    }
+  }
+
+  function handleClearDraft() {
+    if (confirm('Clear your notes, search log, and reading log for this research topic? Other JSFun tools will not be affected.')) {
+      try {
+        localStorage.removeItem(storageKey);
+      } catch {
+        // Ignore
+      }
+      loadState();
+      document.getElementById('notesInput').value = '';
+      renderSearches();
+      renderSources();
+      updateWordCount();
+      updateSessionTimeLabel();
+      showFeedback('Draft cleared');
+    }
+  }
+
+  document.getElementById('printBtn').addEventListener('click', handlePrint);
+  document.getElementById('copyReportBtn').addEventListener('click', handleCopyReport);
+  document.getElementById('downloadMdBtn').addEventListener('click', () => downloadFile('md'));
+  document.getElementById('downloadTxtBtn').addEventListener('click', () => downloadFile('txt'));
+  document.getElementById('clearDraftBtn').addEventListener('click', handleClearDraft);
+
+  document.getElementById('srcPrintBtn').addEventListener('click', handlePrint);
+  document.getElementById('srcCopyBtn').addEventListener('click', handleCopyReport);
+  document.getElementById('srcMdBtn').addEventListener('click', () => downloadFile('md'));
+  document.getElementById('srcTxtBtn').addEventListener('click', () => downloadFile('txt'));
+  document.getElementById('srcClearBtn').addEventListener('click', handleClearDraft);
+
+  // --- Initialisation ---
+  loadState();
+  applyTaskConfigToUI();
+  document.getElementById('notesInput').value = state.notes;
+  renderSearches();
+  renderSources();
+  updateWordCount();
+  updateSessionTimeLabel();
+  // Show Teacher Setup by default when no student task parameters are present
+  setSetupOpen(!hasStudentParams);
+</script>
+<script src="privacy.js" data-page="/noai.html" defer></script>
+</body>
+</html>

@@ -129,3 +129,11 @@ James requested removal of unfinished editorial language from the public notice.
 James explicitly chose no fixed deletion schedule for contact-form responses: they remain in Google Forms until manually deleted. The notice explains this and how to request deletion. This records current practice, not a finding that indefinite retention of every message is necessary or justified; periodically review whether messages are still needed.
 
 The analytics interface now distinguishes default-off from a saved choice and explains that local previews send no counts and have a separate browser preference from the live origin. README.md documents the three per-page elements and a nested-folder example. Tests include untracked non-ignored HTML pages, validate fixed page identifiers, and cover preview and preference status messages. Existing analytics policy is unchanged.
+
+## Update — 2026-11-30: `noai.html` (No-AI Research & Notes)
+
+- **External service:** `noai.duckduckgo.com` (user-initiated navigation in a new tab when a student submits a search) and any external source URLs the student chooses to log and open.
+- **Information sent:** The search query entered or launched by the user is sent to DuckDuckGo as a URL query parameter (`q=`) only when the user clicks to search; `no-referrer` is set on the page and `noopener noreferrer` on opened tabs.
+- **Content-bearing share links:** Teacher Setup encodes the research title, starting search query, and optional guiding questions into the URL query string (`title`, `q`, `prompts`), with a point-of-use warning not to include student names or personal data.
+- **Local storage:** Notes, search history, logged sources, and quiet reading-time totals are stored locally in the browser under task-scoped `jsfun_noai_v1_*` keys only; clearing a draft deletes only the active task key.
+- **Retention & risk:** DuckDuckGo and any third-party sites visited by the student operate under their own privacy policies and retention practices; no student work is sent to JSFun.
