@@ -1,6 +1,6 @@
 # JSFun: PDPA and international privacy considerations
 
-Last updated: 18 November 2026
+Last updated: 1 December 2026
 
 This is an internal working document for James Abela. It records the project's circumstances, technical safeguards and questions about applicable privacy law. It is not legal advice or a declaration of compliance.
 
@@ -16,7 +16,7 @@ This does not mean that no information is processed anywhere:
 
 - GitHub Pages receives network requests to deliver the site.
 - External libraries, images, remote files and loaded embeds contact their providers.
-- First-party analytics (GoatCounter) has been completely removed; no analytics or tracking requests are sent by JSFun.
+- Anonymous page-view counts are sent on the live site via a GoatCounter image pixel triggered by `privacy.js` using only a fixed `data-page` path (no external `count.js`, no cookies or browser storage, no query strings/titles/referrers/screen sizes, skipped on local previews, iframes, and DNT/GPC).
 - James receives information that people choose to submit through the Google Forms contact route.
 - Shared links and exported activity logs can contain work or personal information, depending on what the user enters and shares.
 
@@ -66,7 +66,7 @@ Sources:
 The local changes prepared for review include:
 
 - A central English privacy notice linked from all existing HTML pages, plus a subtle bottom privacy summary panel on the main pages (`index.html`, `computing.html`, `whatsnew.html`, and `pythonmobile.html`, plus the home screen of `pythoncopy.html`, hidden when the code editor is open) styled via `privacy-summary.css`.
-- Complete removal of GoatCounter and any analytics/tracking scripts or opt-in banners from `privacy.js`, `privacy.html`, and all site pages.
+- Minimal anonymous GoatCounter image-pixel page counts in `privacy.js` (fixed `data-page` path only, no external `count.js`, no cookies/storage, no opt-in banner, honours DNT/GPC, skipped on local previews and iframes).
 - Click-to-load external embeds (`iframe[data-private-src]`) rendered as a centred placeholder card identifying the provider (`Google Slides`, `YouTube Video`, or `Spotify Audio`) with a direct link to the provider's privacy policy (Google Privacy Policy or Spotify Privacy Policy) before any external request is made, plus referrer suppression.
 - Click-to-load external Code Lab previews (`previewWebLink` in `pythoncopy.js`), while same-site JSFun tutorial pages load directly without an external request.
 - Removal of Google Fonts requests and reuse of an existing licensed local presentation library.
@@ -84,7 +84,7 @@ Confirm that the form is accessible to intended users, responses are private, ac
 ## Remaining decisions and checks
 
 - Confirm territorial scope and any commercial connection before making categorical legal claims.
-- GoatCounter has now been completely removed from the site (and no opt-in banner or analytics storage key is used). Previously recorded GoatCounter settings notes in `PRIVACY_AUDIT.md` remain as historical context only.
+- Keep GoatCounter's "Collect individual pageviews" setting disabled and review optional dashboard metrics (screen size, referrer, location) and retention in James's GoatCounter account settings.
 - Identify actual provider roles, relevant agreements, processing countries and any required transfer safeguards.
 - Confirm the appropriate lawful bases and applicable children's consent requirements where a law applies (for example, when a visitor chooses to load an external Google Slides, YouTube, or Spotify embed or submit the Google Forms contact form).
 - Contact-form retention is documented as reviewed and deleted within 6–12 months after an enquiry is resolved, unless a longer period is needed, as selected by James. Review necessity periodically; retention of any records received separately still needs consideration.
@@ -100,19 +100,19 @@ James reports pushing the privacy changes; the live notice and shared analytics 
 
 ## Analytics status
 
-GoatCounter and all first-party/third-party analytics scripts have been removed across all pages as of 18 November 2026. No analytics requests are sent and no analytics opt-in banner or `localStorage` analytics preference is used. Earlier GoatCounter configuration notes in [PRIVACY_AUDIT.md](PRIVACY_AUDIT.md) are retained for historical audit context only.
+As of 1 December 2026, `privacy.js` sends anonymous page-view counts on the live site (`jamesabela.github.io`) via a simple GoatCounter image pixel (`https://jabela.goatcounter.com/count?p=<data-page>`) with `referrerPolicy = 'no-referrer'`. External `count.js` is not loaded, no cookies or `localStorage` keys are set, no banner is shown, and URL queries, fragments, titles, referrers, and screen sizes are never sent. Counts are skipped on local previews, inside iframes, and when Do Not Track (DNT) or Global Privacy Control (GPC) is enabled.
 
 ## public privacy statement
 
 ### Message on site
 
-Privacy by design. No JSFun accounts. No analytics or tracking. No automatic central collection of student work.
+Privacy by design. No JSFun accounts. Anonymous page counts via GoatCounter (no cookies or tracking). No automatic central collection of student work.
 
 This summary is displayed subtly at the bottom of the main pages above the footer (and on the home screen of `pythoncopy.html`, hidden while editing). There is no analytics opt-in banner.
 
 ### Detailed message
 
-JSFun is built with privacy by design. Our free educational tools require no JSFun accounts, use no analytics or tracking, and prioritise processing in your browser without automatically uploading student work to a central JSFun database. External embeds (such as Google Slides, YouTube videos, and Spotify audio) are click-to-load and link to the provider's privacy policy before loading. Our Privacy Notice explains browser storage, external services and how to raise privacy enquiries.
+JSFun is built with privacy by design. Our free educational tools require no JSFun accounts, use only anonymous GoatCounter page-view counts (no cookies, browser storage or cross-site tracking), and prioritise processing in your browser without automatically uploading student work to a central JSFun database. External embeds (such as Google Slides, YouTube videos, and Spotify audio) are click-to-load and link to the provider's privacy policy before loading. Our Privacy Notice explains browser storage, external services and how to raise privacy enquiries.
 
 These safeguards support the data-minimisation, transparency and privacy-by-design principles reflected in GDPR, UK GDPR and Malaysia’s PDPA.
 
