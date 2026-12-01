@@ -60,6 +60,6 @@ For a page at `lessons/my-new-tool.html`, use:
 
 Keep the same support message and Buy me a tea link in nested pages; the favicon paths, relative privacy link and script path change. The referrer meta tag stays the same. For deeper folders, adjust the relative links accordingly.
 
-`privacy.js` reads the visitor's browser preference and only sends a basic page count when allowed. It also honours browser privacy signals and prepares click-to-load controls for external iframes marked with `data-private-src` instead of `src`. It sends no analytics on local previews. The preference on a local preview is separate from the live website's preference. This control does not block hosting requests, other external resources or user-directed sharing.
+`privacy.js` sends a minimal anonymous GoatCounter image-pixel page count (`p=<data-page>`) on the live site without loading external analytics JavaScript, setting cookies, or reading URL queries/titles. It skips local previews and iframes, honours browser privacy signals (DNT/GPC), and prepares click-to-load controls for external iframes marked with `data-private-src` instead of `src`. This control does not block hosting requests, other external resources or user-directed sharing.
 
 Run `node tests/privacy.mjs` before pushing. It checks tracked and untracked non-ignored HTML pages, including the new page's integration and fixed identifier. See [AGENTS.md](AGENTS.md) for development requirements and [PDPA.md](PDPA.md) for the internal privacy record.

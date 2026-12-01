@@ -1,6 +1,49 @@
-/* JSFun privacy controls. No analytics or tracking scripts are loaded. */
+/* JSFun privacy controls: anonymous GoatCounter pixel page counts (no external JS, no cookies) and click-to-load external embeds. */
 (() => {
   'use strict';
+
+  const ANALYTICS_ENABLED = true;
+  const LIVE_HOST = 'jamesabela.github.io';
+  const COUNT_ENDPOINT = 'https://jabela.goatcounter.com/count';
+
+  function sendAnonymousPageView() {
+    if (!ANALYTICS_ENABLED) return;
+    if (typeof location !== 'object' || !location || location.hostname !== LIVE_HOST) return;
+    try {
+      if (typeof window === 'object' && window && window.self !== window.top) return;
+    } catch (_) {
+      return;
+    }
+    const nav = typeof navigator === 'object' && navigator ? navigator : {};
+    const dnt = nav.doNotTrack || (typeof window === 'object' && window ? window.doNotTrack : undefined) || nav.msDoNotTrack;
+    if (dnt === '1' || dnt === 'yes' || nav.globalPrivacyControl === true) return;
+
+    const script =
+      (typeof document === 'object' && document && document.currentScript) ||
+      (typeof document === 'object' && document && typeof document.querySelector === 'function'
+        ? document.querySelector('script[src*="privacy.js"][data-page]')
+        : null);
+    const page = script && script.getAttribute ? script.getAttribute('data-page') : script && script.dataset ? script.dataset.page : '';
+    if (!page || page[0] !== '/' || page.includes('?') || page.includes('#')) return;
+    if (typeof Image !== 'function') return;
+
+    const fire = () => {
+      const img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      img.src = COUNT_ENDPOINT + '?p=' + encodeURIComponent(page);
+    };
+
+    if (typeof document === 'object' && document && document.visibilityState === 'prerender' && typeof document.addEventListener === 'function') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'prerender') fire();
+      }, { once: true });
+    } else {
+      fire();
+    }
+  }
+
+  sendAnonymousPageView();
+
   const frames = document.querySelectorAll('iframe[data-private-src]');
   if (!frames.length) return;
 
