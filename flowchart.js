@@ -115,6 +115,17 @@
     // Input/output's slanted sides meet the centre line 11px in from each edge.
     return { x: n.x + dx*(w/2 - (n.type === 'io' ? 11 : 0)), y: n.y+dy*h/2 };
   }
+  function componentNodes(startId) {
+    const visited = new Set([startId]), queue = [startId];
+    for (let i = 0; i < queue.length; i++) {
+      const id = queue[i];
+      for (const edge of chart.edges) {
+        const other = edge.from === id ? edge.to : edge.to === id ? edge.from : null;
+        if (other && !visited.has(other)) { visited.add(other); queue.push(other); }
+      }
+    }
+    return chart.nodes.filter(n => visited.has(n.id));
+  }
   function route(e) {
     const a = chart.nodes.find(n => n.id === e.from), b = chart.nodes.find(n => n.id === e.to);
     const dx = b.x-a.x, dy = b.y-a.y;
@@ -132,10 +143,15 @@
       mid = [{x:p.x,y},{x:q.x,y}];
     } else mid = [da[0] ? {x:q.x,y:p.y} : {x:p.x,y:q.y}];
     if (e.via === 'left' || e.via === 'right') {
-      // Keep imported loop paths outside the shapes, including after dragging.
-      const extents = chart.nodes.map(n => n.x + (e.via === 'left' ? -1 : 1) * dimensions(n).w / 2);
-      const x = e.via === 'left' ? Math.min(...extents) - 50 : Math.max(...extents) + 50;
-      mid = [{x, y:p.y}, {x, y:q.y}];
+      // Keep imported loop paths outside their own flowchart, including after dragging.
+      const side = e.via === 'left' ? -1 : 1;
+      const extents = componentNodes(e.from).map(n => n.x + side * dimensions(n).w / 2);
+      const x = side < 0 ? Math.min(...extents) - 50 : Math.max(...extents) + 50;
+      const startClearY = a.y + dimensions(a).h / 2 + 24;
+      const endClearY = b.y - dimensions(b).h / 2 - 24;
+      const startMid = da[0] === -side ? [{ x: p.x, y: startClearY }, { x, y: startClearY }] : [{ x, y: p.y }];
+      const endMid = db[0] === -side ? [{ x, y: endClearY }, { x: q.x, y: endClearY }] : [{ x, y: q.y }];
+      mid = [...startMid, ...endMid];
     }
     const points = [start,p,...mid,q,end];
     let longest = { length: -1, x: 0, y: 0 };
