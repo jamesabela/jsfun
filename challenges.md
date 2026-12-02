@@ -123,6 +123,7 @@ Always use the canonical casing and naming defined in [`manage_challenges.py`](f
 - `2D Arrays` (nested lists, grids)
 - `Student Created` (community/student submissions)
 - `Halloween` (themed seasonal challenges)
+- `Debugging` (debugging broken starter code)
 
 ---
 

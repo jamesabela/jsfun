@@ -66,6 +66,7 @@ CANONICAL_TAGS = {
     "2d arrays": "2D Arrays",
     "recursion": "Recursion",
     "halloween": "Halloween",
+    "debugging": "Debugging",
 }
 
 TAG_SYNONYMS = {
@@ -111,6 +112,7 @@ TAG_SYNONYMS = {
     "recursive": "Recursion",
     "self-marking": "Self Marking",
     "student-created": "Student Created",
+    "debug": "Debugging",
 }
 
 CHILI_EMOJI = "\U0001F336\uFE0F"  # 🌶️

@@ -1648,5 +1648,18 @@
     ],
     "helpUrl": "pythonmanual.html#validation",
     "id": 134
+  },
+  {
+    "id": 135,
+    "title": "The Case of the Missing Lyrics",
+    "spice": "🌶️🌶️",
+    "comment": "# instructions: Debug this code so it prints all four lines of lyrics from lyrics.txt instead of failing with \"Can't find file :(\". Then improve the error handling so bugs like this are not hidden.\n#Input\n# \"\"\n\n#output\n# Lyrics file opened!, Robots on the dance floor, Bass turned up to ten, Someone pulled the power plug, Let's start again!\n\n#End The Case of the Missing Lyrics\n\n# The case of the missing lyrics\n# So what is wrong with this code? Why is not printing the lyrics?\n# How can you improve this code, so bugs like this don't happen?\n\nwith open(\"lyrics.txt\", \"w\") as demo:\n    demo.write(\"Robots on the dance floor\\nBass turned up to ten\\n\")\n    demo.write(\"Someone pulled the power plug\\nLet's start again!\\n\")\ntry:\n    with open(\"lyrics.txt\", \"r\") as file:\n        print(\"Lyrics file opened!\")\n        for line in range(len(file)):\n            print(line.strip())\nexcept:\n    print(\"Can't find file :(\")",
+    "tags": [
+      "Debugging",
+      "file-handling",
+      "repetition",
+      "Self Marking"
+    ],
+    "helpUrl": "pythonmanual.html#files"
   }
 ]
