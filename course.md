@@ -9,6 +9,16 @@ Each level in a course consists of:
 3. **Data Files (`.txt`, `.csv`, `.tsv`, `.json`)** *(optional)*: External datasets or files pre-loaded into the virtual environment for file-handling exercises.
 4. **Assets (Images/GIFs)**: Displayed on the tutorial page to visualize the task.
 
+### Link Rules at a Glance
+
+| Where the link lives | What it must point to | Example |
+| :--- | :--- | :--- |
+| **Line 1 of a `.py` file** (`# Learn more:`) | GitHub Pages **`.html`** tutorial (auto-loaded in Code Lab's side iframe) | `https://jamesabela.github.io/jsfun/<course-dir>/01_lesson.html` |
+| **`#Next` in a `.py` file** | **Raw GitHub `.py`** file for the next level | `https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/<course-dir>/02_lesson.py` |
+| **`#load` in a `.py` file** | **Raw GitHub** data file | `https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/<course-dir>/data.csv` |
+| **Mission links in `README.md`, `index.html`, or `teachers.html`** | **Python Code Lab loader URL** wrapping the raw `.py` file — **never** link directly to a mission `.html` page | `https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/<course-dir>/01_lesson.py` |
+| **Inside a tutorial `.html` page** | **No course navigation links at all** (no `Mission map`, `Previous`/`Next`, or `Open in Code Lab` buttons) | Only the required `../privacy.html` and support footer links |
+
 ---
 
 ## 1. Python File (`.py`) Structure & Special Commands
@@ -154,6 +164,9 @@ To prevent informational comments from being parsed as test cases, any comment l
 
 The tutorial files are clean, responsive HTML documents loaded in the side iframe. They should match the styling of existing pages like [hello.html](file:///Users/abela.j/Documents/antigravcode/jsfun/beginners/hello.html).
 
+> [!IMPORTANT]
+> **Do not put any course navigation inside tutorial `.html` pages.** Because these pages are rendered inside Python Code Lab's side iframe, links such as `Mission map`, `Previous mission`, `Next mission`, or `Open in Code Lab` load pages inside the iframe (nesting files within files). Level progression is handled exclusively by `#Next` and `#End` in the `.py` files.
+
 ### Recommended Template
 
 ```html
@@ -164,6 +177,8 @@ The tutorial files are clean, responsive HTML documents loaded in the side ifram
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial: Lesson Title</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #f8fafc, #eff6ff);
@@ -326,7 +341,16 @@ The tutorial files are clean, responsive HTML documents loaded in the side ifram
       <p class="instruction-text">Detail the task here.</p>
       <pre># Example code snippet</pre>
     </div>
+
+    <footer>
+      <p>
+        Made with ❤️ for better thinking. If it helped you, support the project.
+        <a href="https://wise.com/pay/me/jamesphilipj" target="_blank" rel="noopener noreferrer"><strong>Buy me a tea</strong></a>.
+      </p>
+      <p><a href="../privacy.html">Privacy Notice</a></p>
+    </footer>
   </div>
+  <script src="../privacy.js" data-page="/<course-dir>/<lesson-file>.html" defer></script>
 </body>
 </html>
 ```
@@ -340,10 +364,32 @@ To keep courses organized and accessible for both teachers and developers, each 
 ### 1. `README.md` (Course Index & Launch Guide)
 The `README.md` serves as the entry point and quick-launch breadcrumb trail for the course. It should contain:
 - **Course Name & Purpose**: What programming concepts are covered in this folder.
-- **Includes**: A numbered list of the files in order of progression, detailing the focus of each puzzle level.
+- **Includes**: A numbered list of the missions in order of progression, detailing the focus of each level. Every mission link **must** use the Python Code Lab loader URL pointing to the raw `.py` file (never link directly to the `.html` tutorial file).
 - **Upload Location**: The expected path where the directory is deployed (e.g., `jsfun/whileloops/` or `jsfun/selection/`).
 - **Start URL**: The exact raw URL of the first level (`.py` file) and the pre-constructed direct loader link for Python Code Lab.
   - Example Loader Link Format: `https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/<course-dir>/<first-file>.py`
+
+> [!IMPORTANT]
+> If the course also includes a hub page (`index.html`) or visual teacher page (`teachers.html`), every mission link on those pages must likewise point to `pythoncopy.html?url=<RAW_PY_URL>`. Do **not** add direct links (such as `Read instructions`) to individual mission `.html` files — Code Lab automatically loads each mission's `.html` tutorial alongside its `.py` starter code.
+
+### 1b. Google Classroom & Microsoft Teams Share Links (`index.html` & `teachers.html`)
+Include quick-share links for **Google Classroom** and **Microsoft Teams** on both the course hub (`index.html`) and visual teacher guide (`teachers.html`) so teachers can assign the first mission in one click:
+
+- Share the **URL-encoded** Python Code Lab start link (`https://jamesabela.github.io/jsfun/pythoncopy.html?url=<RAW_FIRST_PY_URL>`).
+- Open both links in a new tab with `target="_blank" rel="noopener noreferrer"`.
+- Format:
+
+  ```html
+  <!-- Google Classroom (uses ?url=...) -->
+  <a href="https://classroom.google.com/share?url=https%3A%2F%2Fjamesabela.github.io%2Fjsfun%2Fpythoncopy.html%3Furl%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2Fjamesabela%2Fjsfun%2Frefs%2Fheads%2Fmain%2F<course-dir>%2F<first-file>.py"
+     target="_blank" rel="noopener noreferrer">Google Classroom</a>
+
+  <!-- Microsoft Teams (uses ?href=...) -->
+  <a href="https://teams.microsoft.com/share?href=https%3A%2F%2Fjamesabela.github.io%2Fjsfun%2Fpythoncopy.html%3Furl%3Dhttps%3A%2F%2Fraw.githubusercontent.com%2Fjamesabela%2Fjsfun%2Frefs%2Fheads%2Fmain%2F<course-dir>%2F<first-file>.py"
+     target="_blank" rel="noopener noreferrer">Microsoft Teams</a>
+  ```
+
+- Note: Do **not** put Classroom/Teams share links inside individual tutorial `.html` pages (they belong only on `index.html` and `teachers.html`).
 
 ### 2. `teachers.md` (Teacher Guide & Solution Key)
 The `teachers.md` provides answers and a guide for teachers running the course. It should contain:
@@ -366,3 +412,12 @@ For courses involving file handling or real-world data processing (e.g., `files_
 2. Get the **raw URL** of the start level (e.g., from `raw.githubusercontent.com`).
 3. Load the course in the browser by appending the raw URL as a query parameter:
    `https://jamesabela.github.io/jsfun/pythoncopy.html?url=<RAW_URL>`
+
+### Pre-Publish Checklist
+
+- [ ] Every `.py` file lists its GitHub Pages `.html` tutorial as the first link, and uses `#Next <RAW_PY_URL>` (or `#End <Course Title>` on the final level).
+- [ ] Tutorial `.html` pages contain **no course navigation** (no `Mission map`, `Previous`/`Next`, or `Open in Code Lab` links).
+- [ ] All mission links in `README.md`, `index.html`, and `teachers.html` use `pythoncopy.html?url=<RAW_PY_URL>` — never direct links to mission `.html` pages.
+- [ ] `index.html` and `teachers.html` include Google Classroom (`?url=`) and Microsoft Teams (`?href=`) share links targeting the URL-encoded Code Lab start URL with `target="_blank" rel="noopener noreferrer"`.
+- [ ] All HTML pages include `<meta name="referrer" content="no-referrer">`, shared favicons (`../favicon.ico`, `../favicon.svg`), the support/`../privacy.html` footer, and `../privacy.js` with a fixed repository-relative `data-page` attribute.
+- [ ] Run `node tests/privacy.mjs` and confirm all checks pass.
