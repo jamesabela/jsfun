@@ -12,16 +12,16 @@ A ten-mission Python Turtle course for beginners through iGCSE.
 
 ## Missions
 
-1. [The Present Machine](01_present_machine.html) - Sequence, variables, arithmetic (`01_present_machine.py`)
-2. [Decorate the North Pole](02_christmas_tree.html) - For loops, arithmetic (`02_christmas_tree.py`)
-3. [Let It Snow](03_let_it_snow.html) - Random numbers, for loops (`03_let_it_snow.py`)
-4. [Build Christmas Village](04_christmas_village.html) - Procedures, parameters, for loops (`04_christmas_village.py`)
-5. [The Elf Sorting Office](05_sorting_office.html) - Selection, strings, validation (`05_sorting_office.py`)
-6. [Load Santa’s Sleigh](06_load_sleigh.html) - Lists, counting, totalling, selection (`06_load_sleigh.py`)
-7. [Santa’s Flight School](07_flight_school.html) - Coordinates, selection, string iteration (`07_flight_school.py`)
-8. [Avoid the Snowstorm](08_snowstorm.html) - While loops, Boolean conditions, fuel (`08_snowstorm.py`)
-9. [Special Delivery](09_special_delivery.html) - Linear search, lists, Boolean flags (`09_special_delivery.py`)
-10. [Save Christmas!](10_save_christmas.html) - Final project: loops, selection, lists, search (`10_save_christmas.py`)
+1. [The Present Machine](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/01_present_machine.py) - Sequence, variables, arithmetic (`01_present_machine.py`)
+2. [Decorate the North Pole](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/02_christmas_tree.py) - For loops, arithmetic (`02_christmas_tree.py`)
+3. [Let It Snow](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/03_let_it_snow.py) - Random numbers, for loops (`03_let_it_snow.py`)
+4. [Build Christmas Village](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/04_christmas_village.py) - Procedures, parameters, for loops (`04_christmas_village.py`)
+5. [The Elf Sorting Office](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/05_sorting_office.py) - Selection, strings, validation (`05_sorting_office.py`)
+6. [Load Santa’s Sleigh](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/06_load_sleigh.py) - Lists, counting, totalling, selection (`06_load_sleigh.py`)
+7. [Santa’s Flight School](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/07_flight_school.py) - Coordinates, selection, string iteration (`07_flight_school.py`)
+8. [Avoid the Snowstorm](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/08_snowstorm.py) - While loops, Boolean conditions, fuel (`08_snowstorm.py`)
+9. [Special Delivery](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/09_special_delivery.py) - Linear search, lists, Boolean flags (`09_special_delivery.py`)
+10. [Save Christmas!](https://jamesabela.github.io/jsfun/pythoncopy.html?url=https://raw.githubusercontent.com/jamesabela/jsfun/refs/heads/main/santa_course/10_save_christmas.py) - Final project: loops, selection, lists, search (`10_save_christmas.py`)
 
 ## Files
 
