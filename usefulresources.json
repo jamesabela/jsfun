@@ -1,7 +1,7 @@
 {
   "$schema": "./usefulresources.schema.json",
   "version": "1.0.0",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-05",
   "topics": [
     {
       "id": "general",
@@ -1911,6 +1911,19 @@
           "author": "James Abela",
           "tutorialVideo": null,
           "isExternal": false
+        },
+        {
+          "title": "Learn Graph Theory",
+          "url": "https://learngraphtheory.org/",
+          "desc": "Interactive graph theory and algorithm visualisers, calculators, and structured lessons covering traversals (BFS/DFS), shortest paths (Dijkstra's, A*, Bellman-Ford), minimum spanning trees, and network flows. By Mohammed Islam Hadjoudj.",
+          "tag": "A-Level",
+          "topics": [
+            "computing"
+          ],
+          "author": "Mohammed Islam Hadjoudj",
+          "tutorialVideo": null,
+          "isExternal": true,
+          "dateAdded": "2026-12-05"
         },
         {
           "title": "Linear Search",
@@ -4644,6 +4657,19 @@
             "author": "James Abela",
             "tutorialVideo": null,
             "isExternal": false
+          },
+          {
+            "title": "Learn Graph Theory",
+            "url": "https://learngraphtheory.org/",
+            "desc": "Interactive graph theory and algorithm visualisers, calculators, and structured lessons covering traversals (BFS/DFS), shortest paths (Dijkstra's, A*, Bellman-Ford), minimum spanning trees, and network flows. By Mohammed Islam Hadjoudj.",
+            "tag": "A-Level",
+            "topics": [
+              "computing"
+            ],
+            "author": "Mohammed Islam Hadjoudj",
+            "tutorialVideo": null,
+            "isExternal": true,
+            "dateAdded": "2026-12-05"
           },
           {
             "title": "Linear Search",
