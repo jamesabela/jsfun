@@ -1,4 +1,4 @@
-const CACHE_NAME = 'python-code-lab-v76';
+const CACHE_NAME = 'python-code-lab-v77';
 const APP_SHELL = [
   './pythoncopy.html',
   './privacy.html',
@@ -20,7 +20,28 @@ const APP_SHELL = [
   './python_trace_mode.png',
   './python_variables_trace.png',
   './gist.jpg',
-  './images/turtlequest/course-cover.jpg'
+  './turtlepuzzles.html',
+  './turtlepuzzles-guide.html',
+  './turtlepuzzles.css',
+  './turtlepuzzles.js',
+  './turtlepuzzles-engine.js',
+  './turtlepuzzles-levels.js',
+  './turtlepuzzles.webmanifest',
+  './images/turtlequest/course-cover.jpg',
+  './images/turtlequest/icon-192.png',
+  './images/turtlequest/icon-512.png',
+  './images/turtlequest/world1-training.jpg',
+  './images/turtlequest/world2-forest.jpg',
+  './images/turtlequest/world3-studio.jpg',
+  './images/turtlequest/world4-caves.jpg',
+  './images/turtlequest/world5-kingdom.jpg',
+  './images/turtlequest/how-to-play.jpg',
+  './images/turtlequest/help-step-1.jpg',
+  './images/turtlequest/help-step-2.jpg',
+  './images/turtlequest/help-step-3.jpg',
+  './images/turtlequest/help-step-4.jpg',
+  './images/turtlequest/help-step-5.jpg',
+  './images/turtlequest/help-step-6.jpg'
 ];
 
 self.addEventListener('install', event => {
@@ -45,9 +66,12 @@ self.addEventListener('fetch', event => {
   const requestUrl = new URL(event.request.url);
 
   if (event.request.mode === 'navigate' && requestUrl.origin === self.location.origin) {
+    const fallbackUrl = requestUrl.pathname.includes('turtlepuzzles')
+      ? './turtlepuzzles.html'
+      : './pythoncopy.html';
     event.respondWith(
       fetch(event.request)
-        .catch(() => caches.match(event.request, { ignoreSearch: true }).then(cached => cached || caches.match('./pythoncopy.html')))
+        .catch(() => caches.match(event.request, { ignoreSearch: true }).then(cached => cached || caches.match(fallbackUrl)))
     );
     return;
   }

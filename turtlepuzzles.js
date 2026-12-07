@@ -1762,6 +1762,46 @@
     if (e.target === els.modalBackdrop) closeModal();
   });
 
+  // PWA install prompt & offline service worker registration
+  const btnInstall = document.getElementById('btnInstall');
+  let deferredInstallPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btnInstall) {
+      btnInstall.style.display = 'inline-flex';
+    }
+  });
+
+  if (btnInstall) {
+    btnInstall.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          btnInstall.style.display = 'none';
+        }
+      } catch (_) { /* ignore */ }
+      deferredInstallPrompt = null;
+    });
+  }
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (btnInstall) {
+      btnInstall.style.display = 'none';
+    }
+  });
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('pythoncopy-sw.js')
+        .catch(err => console.warn('Service worker registration failed:', err));
+    });
+  }
+
   // Init
   applyTheme();
   applyMute();

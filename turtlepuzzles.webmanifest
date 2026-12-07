@@ -1,0 +1,61 @@
+{
+  "name": "Turtle Quest",
+  "short_name": "Turtle Quest",
+  "description": "Interactive 40-level Python turtle programming puzzle game for Chromebooks, tablets, and desktops.",
+  "id": "./turtlepuzzles.html",
+  "start_url": "./turtlepuzzles.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3faf7",
+  "theme_color": "#0d9488",
+  "orientation": "any",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "./images/turtlequest/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/turtlequest/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/turtlequest/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Turtle Quest",
+      "short_name": "Play",
+      "description": "Continue your Turtle Quest adventure.",
+      "url": "./turtlepuzzles.html",
+      "icons": [
+        {
+          "src": "./images/turtlequest/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Parent & Teacher Guide",
+      "short_name": "Guide",
+      "description": "Read the pedagogy and coaching guide.",
+      "url": "./turtlepuzzles-guide.html",
+      "icons": [
+        {
+          "src": "./images/turtlequest/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
