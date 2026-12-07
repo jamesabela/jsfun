@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turtle Quest — Parent &amp; Teacher Pedagogy Guide</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      --bg: #f3faf7;
+      --surface: #ffffff;
+      --surface-alt: #f0fdfa;
+      --text: #134e4a;
+      --text-muted: #4b726d;
+      --border: #bfe3dc;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --success: #16a34a;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --accent: #7c3aed;
+      --accent-bg: #f5f3ff;
+      --editor-bg: #1e2436;
+      --editor-text: #f8fafc;
+      --shadow: 0 4px 16px rgba(13, 148, 136, 0.09);
+      --radius: 14px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #18181b;
+      --surface: #27272a;
+      --surface-alt: #1f1f23;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --border: #3f3f46;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.12);
+      --accent: #a78bfa;
+      --accent-bg: rgba(139, 92, 246, 0.14);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    a:hover {
+      color: var(--primary-hover);
+    }
+
+    /* Sticky Top Header */
+    .guide-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .guide-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .guide-brand-logo {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .guide-brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .guide-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .guide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    main {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+      flex: 1;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-media {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .spoiler-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--warning-bg);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+
+    .spoiler-badge strong {
+      color: var(--warning);
+    }
+
+    /* Jump Nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .jump-nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .jump-nav a:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    /* Section Headings */
+    section.guide-section {
+      margin-bottom: 36px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 1.48rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-lead {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      max-width: 78ch;
+    }
+
+    /* Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card p+p {
+      margin-top: 10px;
+    }
+
+    /* Worlds Progression */
+    .world-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .world-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      align-items: start;
+    }
+
+    .world-thumb-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .world-thumb-wrap img {
+      display: block;
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+    }
+
+    .world-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .world-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .world-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+    }
+
+    .world-card p {
+      margin: 0 0 10px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .world-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .world-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .world-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .world-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+    }
+
+    .world-box li+li {
+      margin-top: 4px;
+    }
+
+    /* Code Callout (illustrative only, no solutions) */
+    .concept-code {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--editor-bg);
+      color: var(--editor-text);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Coaching Ladder & Prompts */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .ladder {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ladder li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    .ladder-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .prompt-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .prompt-list li+li {
+      margin-top: 8px;
+    }
+
+    /* Misconceptions Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    /* Teacher Callout */
+    .teacher-banner {
+      background: var(--accent-bg);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+
+    .teacher-banner h3 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .teacher-banner p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 16px 28px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 6px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .world-card {
+        grid-template-columns: 1fr;
+      }
+
+      .world-thumb-wrap img {
+        height: 170px;
+      }
+
+      .world-details,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+
+      .guide-header,
+      .jump-nav {
+        display: none;
+      }
+
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+
+      .card,
+      .world-card,
+      .hero,
+      .table-wrap {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="guide-header">
+    <a class="guide-brand" href="turtlepuzzles.html">
+      <span class="guide-brand-logo" aria-hidden="true">🐢</span>
+      <span class="guide-brand-title">Turtle Quest</span>
+      <span class="guide-pill">Parent &amp; Teacher Guide</span>
+    </a>
+    <nav class="guide-actions" aria-label="Guide actions">
+      <a class="btn btn-primary" href="turtlepuzzles.html">🎮 Play Turtle Quest</a>
+      <a class="btn" href="pythoncopy.html">🐍 Python Code Lab</a>
+      <button type="button" class="btn" id="btnTheme" aria-label="Toggle light or dark mode">🌙 Dark</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-label="Overview">
+      <div>
+        <span class="hero-eyebrow">Pedagogy &amp; Coaching Guide</span>
+        <h1>What is my child learning in Turtle Quest?</h1>
+        <p>
+          <strong>Turtle Quest</strong> is a 40-level puzzle game that introduces genuine <strong>Python
+            programming</strong>
+          through visual, playful challenges. Children steer a turtle through mazes, collect gems, and draw geometric
+          art
+          while building foundational computer science and mathematics skills.
+        </p>
+        <p>
+          Whether you are a parent sitting alongside a young learner at home or a teacher running a computing lesson,
+          this page explains the thinking behind every design choice—and how to coach learners when they get stuck.
+        </p>
+
+      </div>
+      <div class="hero-media">
+        <img src="images/turtlequest/course-cover.jpg"
+          alt="Turtle Quest course artwork showing the turtle exploring colourful worlds">
+      </div>
+    </section>
+
+    <nav class="jump-nav" aria-label="Page sections">
+      <a href="#pedagogy">Why It Works</a>
+      <a href="#worlds">The 5 Worlds</a>
+      <a href="#coaching">How to Help (Without Spoiling)</a>
+      <a href="#misconceptions">Common Misconceptions</a>
+      <a href="#teachers">For Teachers &amp; Curriculum</a>
+      <a href="#privacy">Privacy &amp; Safety</a>
+    </nav>
+
+    <!-- 1. Core Pedagogy -->
+    <section id="pedagogy" class="guide-section">
+      <h2 class="section-title">Why Turtle Quest Works: The Pedagogy Behind the Game</h2>
+      <p class="section-lead">
+        Turtle Quest is built around established computing-education research—combining Seymour Papert's turtle geometry
+        with modern scaffolding, immediate visual tracing, and a gentle bridge from button-built commands to typed
+        Python.
+      </p>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🧭</span>
+          <h3>1. Embodied ("Body-Syntonic") Thinking</h3>
+          <p>
+            Originally pioneered in the Logo programming language, turtle graphics let learners put themselves in the
+            turtle's shoes: <em>"If I am facing this way, which way is left?"</em> Abstract ideas like angles, heading,
+            and step distances become physical and intuitive rather than memorised rules.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🪜</span>
+          <h3>2. Low Floor, High Ceiling (Fading Scaffolds)</h3>
+          <p>
+            Early beginners often hit a wall with typos, missing colons, or indentation errors before they have even
+            grasped the logic. Turtle Quest starts with clickable command buttons that generate <strong>real, valid
+              Python code</strong>. By World 4 (Level 25+), <strong>Text Mode</strong> unlocks so learners can type and
+            edit Python directly when they are ready.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🔍</span>
+          <h3>3. Visible Execution &amp; Line-by-Line Tracing</h3>
+          <p>
+            Using the <strong>Step</strong> button and <strong>Speed</strong> slider, learners watch each line of Python
+            highlight at the exact moment the turtle moves. This builds an accurate mental model of how a computer
+            executes instructions one line at a time—including how loops jump back and repeat.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🐞</span>
+          <h3>4. Debugging as a Celebrated Skill</h3>
+          <p>
+            Bumping into a wall or drawing the wrong angle is not failure—it is feedback. The game highlights the
+            line where a collision occurred and even awards a <strong>Debugging Detective</strong> badge when a learner
+            fixes a collision and completes the level.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">⭐</span>
+          <h3>5. Algorithmic Efficiency Over Brute Force</h3>
+          <p>
+            Completing a puzzle earns 1 star; solving it cleanly within the target line count earns 3 stars. From
+            Level 9 onwards, an automatic pattern detector spots repeated commands and gently asks whether a loop
+            could shorten the code—encouraging refactoring without blocking progress.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🐍</span>
+          <h3>6. Genuine, Transferable Python</h3>
+          <p>
+            Nothing here is a dead-end toy language. Every program uses Python's standard <code>turtle</code> library.
+            Learners can click <strong>Copy Python</strong> at any time and run or extend their creation in
+            <a href="pythoncopy.html">Python Code Lab</a> or standard desktop Python.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. The 5 Worlds -->
+    <section id="worlds" class="guide-section">
+      <h2 class="section-title">The 5 Worlds: Learning Progression Map</h2>
+      <p class="section-lead">
+        The 40 puzzles are grouped into five themed worlds of 8 levels each. Every world introduces one big
+        computational idea, practises it in varied contexts, and finishes with a capstone challenge.
+      </p>
+
+      <div class="world-list">
+        <!-- World 1 -->
+        <article class="world-card">
+          <div class="world-thumb-wrap">
+            <img src="images/turtlequest/world1-training.jpg" alt="World 1: Turtle Training Grounds">
+          </div>
+          <div>
+            <div class="world-meta">
+              <span class="world-badge">🏕️ World 1</span>
+              <span class="world-badge">Levels 1–8</span>
+              <span class="world-badge">Sequencing &amp; Debugging</span>
+            </div>
+            <h3>Turtle Training</h3>
+            <p>
+              Learners discover that computers follow instructions in exact order. They practise moving forward and
+              backward, turning left and right from the turtle's own point of view, collecting gems, and choosing
+              shorter routes through simple mazes.
+            </p>
+            <div class="world-details">
+              <div class="world-box">
+                <strong>What they are learning</strong>
+                <ul>
+                  <li>Algorithms as ordered sequences of steps</li>
+                  <li>Relative orientation (the turtle's left vs. the screen's left)</li>
+                  <li>Reading generated Python (<code>turtle.forward(40)</code>)</li>
+                  <li>Testing, spotting a mistake, and editing or reordering lines</li>
+                </ul>
+              </div>
+              <div class="world-box">
+                <strong>Good questions to ask</strong>
+                <ul>
+                  <li>"Which way is the turtle's nose pointing right now?"</li>
+                  <li>"Can you stand up and walk the turtle's path?"</li>
+                  <li>"Is there a shorter route to the flag?"</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- World 2 -->
+        <article class="world-card">
+          <div class="world-thumb-wrap">
+            <img src="images/turtlequest/world2-forest.jpg" alt="World 2: The Loop Forest">
+          </div>
+          <div>
+            <div class="world-meta">
+              <span class="world-badge">🌲 World 2</span>
+              <span class="world-badge">Levels 9–16</span>
+              <span class="world-badge">Count-Controlled Loops</span>
+            </div>
+            <h3>The Loop Forest</h3>
+            <p>
+              Paths become too long to click one step at a time. Learners unlock <strong>Repeat</strong>
+              (<code>for i in range(...):</code>) and <strong>End repeat</strong>, learning to spot repeating chunks
+              of movement and understand how Python uses <strong>indentation</strong> to show which lines belong inside
+              a loop.
+            </p>
+            <div class="world-details">
+              <div class="world-box">
+                <strong>What they are learning</strong>
+                <ul>
+                  <li>Pattern recognition (finding the repeating "unit")</li>
+                  <li>Iteration with Python <code>for</code> loops</li>
+                  <li>Indentation and scope (what is inside vs. after the loop)</li>
+                  <li>Combining loops with single turns or steps between them</li>
+                </ul>
+              </div>
+              <div class="world-box">
+                <strong>Good questions to ask</strong>
+                <ul>
+                  <li>"What small group of moves keeps happening again and again?"</li>
+                  <li>"How many times does that chunk repeat?"</li>
+                  <li>"Should this turn happen <em>inside</em> the loop or <em>after</em> it?"</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- World 3 -->
+        <article class="world-card">
+          <div class="world-thumb-wrap">
+            <img src="images/turtlequest/world3-studio.jpg" alt="World 3: The Art Academy">
+          </div>
+          <div>
+            <div class="world-meta">
+              <span class="world-badge">🎨 World 3</span>
+              <span class="world-badge">Levels 17–24</span>
+              <span class="world-badge">Geometry, Angles &amp; Pen State</span>
+            </div>
+            <h3>The Art Academy</h3>
+            <p>
+              The turtle becomes an artist. Learners explore custom distances, turning angles, pen colours, and lifting
+              or lowering the pen (<code>penup()</code> / <code>pendown()</code>). This world creates a powerful link
+              between computing and school geometry: the turtle turns through <strong>exterior angles</strong>.
+            </p>
+            <div class="world-details">
+              <div class="world-box">
+                <strong>What they are learning</strong>
+                <ul>
+                  <li>Total Turtle Trip theorem: a full closed polygon turns 360° in total</li>
+                  <li>Exterior vs. interior angles (e.g. turning <code>360° ÷ sides</code>)</li>
+                  <li>Program state: pen up/down and active pen colour persist until changed</li>
+                  <li>First taste of rotating a shape repeatedly to make geometric art</li>
+                </ul>
+              </div>
+              <div class="world-box">
+                <strong>Good questions to ask</strong>
+                <ul>
+                  <li>"If the turtle walks all the way around a shape back to its starting heading, how many degrees did
+                    it turn in total?"</li>
+                  <li>"How do we move to a new spot without leaving a trail?"</li>
+                  <li>"Does the turtle need to turn <em>more</em> or <em>less</em> sharply at that corner?"</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- World 4 -->
+        <article class="world-card">
+          <div class="world-thumb-wrap">
+            <img src="images/turtlequest/world4-caves.jpg" alt="World 4: The Crystal Caves">
+          </div>
+          <div>
+            <div class="world-meta">
+              <span class="world-badge">💎 World 4</span>
+              <span class="world-badge">Levels 25–32</span>
+              <span class="world-badge">Nested Loops &amp; Text Mode Unlocks</span>
+            </div>
+            <h3>The Crystal Caves</h3>
+            <p>
+              Learners place one loop inside another (<strong>nested loops</strong>)—for example, an inner loop that
+              draws a single shape and an outer loop that rotates and repeats it. At <strong>Level 25</strong>,
+              <strong>Text Mode</strong> unlocks so confident learners can inspect and edit raw Python text directly.
+            </p>
+            <div class="world-details">
+              <div class="world-box">
+                <strong>What they are learning</strong>
+                <ul>
+                  <li>Nested iteration (<code>for i</code> outer loop, <code>for j</code> inner loop)</li>
+                  <li>Multiplicative thinking (outer count × inner count = total actions)</li>
+                  <li>Two levels of Python indentation</li>
+                  <li>Transitioning from button-assisted code to typing Python</li>
+                </ul>
+              </div>
+              <div class="world-box">
+                <strong>Good questions to ask</strong>
+                <ul>
+                  <li>"What is the <em>one</em> small shape or path we need to make first?"</li>
+                  <li>"After finishing one shape, what single turn sets up the next one?"</li>
+                  <li>"Let's use Step mode—watch which loop is moving right now."</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- World 5 -->
+        <article class="world-card">
+          <div class="world-thumb-wrap">
+            <img src="images/turtlequest/world5-kingdom.jpg" alt="World 5: The Algorithm Kingdom">
+          </div>
+          <div>
+            <div class="world-meta">
+              <span class="world-badge">🏰 World 5</span>
+              <span class="world-badge">Levels 33–40</span>
+              <span class="world-badge">Functions &amp; Decomposition</span>
+            </div>
+            <h3>The Algorithm Kingdom</h3>
+            <p>
+              Learners unlock <strong>functions</strong> (<code>def</code>)—packaging a reusable set of instructions
+              under a name and calling it whenever needed. This is one of the biggest leaps in computer science:
+              breaking a large problem into smaller, named building blocks (<strong>decomposition</strong> and
+              <strong>abstraction</strong>).
+            </p>
+            <div class="world-details">
+              <div class="world-box">
+                <strong>What they are learning</strong>
+                <ul>
+                  <li>Defining a function vs. calling a function</li>
+                  <li>Procedural abstraction: naming a complex behaviour so it can be reused</li>
+                  <li>Calling functions inside loops for clean, readable programs</li>
+                  <li>Synthesising sequencing, loops, pen control, and functions in final challenges</li>
+                </ul>
+              </div>
+              <div class="world-box">
+                <strong>Good questions to ask</strong>
+                <ul>
+                  <li>"What job could you teach the turtle once and reuse in several places?"</li>
+                  <li>"You taught the turtle the recipe (<code>def</code>)—did you ask it to actually run it?"</li>
+                  <li>"What name would make this function easy for someone else to understand?"</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. How to Help Without Spoiling -->
+    <section id="coaching" class="guide-section">
+      <h2 class="section-title">How to Help Without Giving Away the Answer</h2>
+      <p class="section-lead">
+        You do not need to know Python to be a brilliant coding coach. The best support keeps the mouse and keyboard
+        in the learner's hands while helping them slow down, observe, and test one small hypothesis at a time.
+      </p>
+
+      <div class="two-col">
+        <article class="card">
+          <h3>🪜 The "Stuck?" Coaching Ladder</h3>
+          <p style="margin-bottom:12px;">Work down this ladder one rung at a time before reaching for the next hint:</p>
+          <ol class="ladder">
+            <li>
+              <span class="ladder-num">1</span>
+              <div><strong>Act it out physically.</strong> Ask the learner to stand up (or use a toy/pencil on the desk)
+                and walk the turtle's path, saying "forward", "turn left", or "turn right" aloud.</div>
+            </li>
+            <li>
+              <span class="ladder-num">2</span>
+              <div><strong>Run it in Step mode.</strong> Click <strong>⏭ Step</strong> (or lower the
+                <strong>Speed</strong> slider) so they can watch the exact line where the turtle's behaviour diverges
+                from what they expected.</div>
+            </li>
+            <li>
+              <span class="ladder-num">3</span>
+              <div><strong>Solve one small piece first.</strong> Ignore the whole maze or whole pattern—get the turtle
+                through just the <em>first</em> corner or draw just <em>one</em> shape cleanly.</div>
+            </li>
+            <li>
+              <span class="ladder-num">4</span>
+              <div><strong>Use the built-in tiered Hints gradually.</strong> Turtle Quest offers three progressive
+                hints: <em>1. Think About It</em> → <em>2. Helpful Command</em> → <em>3. Python Example</em>. Pause
+                after Hint 1 and let them try!</div>
+            </li>
+            <li>
+              <span class="ladder-num">5</span>
+              <div><strong>Refine for 3 stars later.</strong> Getting 1 star with a longer working solution is a great
+                milestone. Once it works, ask: <em>"Can we spot any repeated steps to shorten this?"</em></div>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h3>💬 Great Questions vs. Spoilers</h3>
+          <p style="margin-bottom:10px;">Try swapping direct instructions for curious questions:</p>
+          <ul class="prompt-list">
+            <li>Instead of <em>"You need to turn right there"</em>, ask: <strong>"Which way did the turtle turn? What
+                did you expect it to do?"</strong></li>
+            <li>Instead of <em>"Put a loop of 4 around that"</em>, ask: <strong>"If you read your code out loud, which
+                lines sound like an echo?"</strong></li>
+            <li>Instead of <em>"Change 60 to 120"</em>, ask: <strong>"When the turtle turned 60°, was the corner too
+                wide or too tight? What happens if you double it?"</strong></li>
+            <li>Instead of <em>"You forgot End repeat"</em>, ask: <strong>"Look at the badge above the buttons—is the
+                turtle still inside the loop?"</strong></li>
+            <li>Instead of <em>"Let me fix it"</em>, say: <strong>"Let's test your idea and see what happens—the Reset
+                button is always there."</strong></li>
+          </ul>
+          <pre class="concept-code" aria-label="Illustrative concept example showing loop structure"># Concept pattern (not a level answer):
+# Indented lines repeat; unindented lines run once after.
+for i in range(N):
+    do_repeating_step()
+do_next_step()</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Common Misconceptions -->
+    <section id="misconceptions" class="guide-section">
+      <h2 class="section-title">Common Misconceptions (and Why They Happen)</h2>
+      <p class="section-lead">
+        Almost every beginner hits these exact five moments. Knowing they are normal—and part of the learning—makes
+        it much easier to guide learners past them calmly.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>What You Might See</th>
+              <th>Why It Happens</th>
+              <th>Gentle Nudge (No Spoiler)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Turning the wrong way when facing down or left</strong></td>
+              <td>Learners naturally use <em>screen</em> left/right rather than the <em>turtle's</em> own left/right.
+              </td>
+              <td>Ask them to tilt their head or turn their body to face the same way as the turtle's nose before
+                choosing left or right.</td>
+            </tr>
+            <tr>
+              <td><strong>Using 60° for an equilateral triangle (and getting a wide open shape)</strong></td>
+              <td>School maths emphasises <em>interior</em> angles (60°), whereas a walking turtle turns through the
+                <em>exterior</em> angle (<code>180° − interior</code>).</td>
+              <td>Walk along one edge of a triangle on the floor: to turn sharply back along the next side, you turn
+                <em>more</em> than a right angle (90°), not less!</td>
+            </tr>
+            <tr>
+              <td><strong>Putting everything inside a loop by accident</strong></td>
+              <td>Forgetting to click <strong>↵ End repeat</strong> leaves later commands indented inside the loop body.
+              </td>
+              <td>Point to the live context badge (above the command buttons) and the indentation spaces in the Python
+                editor.</td>
+            </tr>
+            <tr>
+              <td><strong>Moving without drawing—or drawing an unwanted bridge line</strong></td>
+              <td><code>penup()</code> and <code>pendown()</code> change a persistent state, like lifting or lowering a
+                real pencil.</td>
+              <td>Ask: "Is the turtle's pen touching the paper right now? When does it need to lift up, and when does it
+                need to come back down?"</td>
+            </tr>
+            <tr>
+              <td><strong>Defining a function and wondering why nothing happened</strong></td>
+              <td><code>def my_function():</code> only <em>teaches</em> Python the recipe; it does not run until the
+                function is <em>called</em> (<code>my_function()</code>).</td>
+              <td>Use the recipe analogy: "Writing a cake recipe in a cookbook doesn't bake the cake—you still need a
+                line that tells Python to follow the recipe!"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. For Teachers -->
+    <section id="teachers" class="guide-section">
+      <h2 class="section-title">For Teachers: Classroom &amp; Curriculum Connections</h2>
+      <p class="section-lead">
+        Turtle Quest is suitable for Upper Primary (Ages 7–11), Key Stage 3 (Ages 11–14), or any introductory Python
+        unit—especially for bridging learners from Scratch or block-based coding into text-based Python.
+      </p>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🧠</span>
+          <h3>Computational Thinking Pillars</h3>
+          <p>
+            <strong>Algorithms &amp; Sequencing</strong> (World 1), <strong>Pattern Recognition &amp; Iteration</strong>
+            (Worlds 2 &amp; 4), <strong>Mathematical Modelling &amp; State</strong> (World 3), and
+            <strong>Decomposition &amp; Procedural Abstraction</strong> (World 5)—with <strong>Debugging</strong>
+            woven throughout all 40 levels.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🤝</span>
+          <h3>Classroom Formats That Work Well</h3>
+          <p>
+            Try <strong>Pair Programming</strong> (one "Driver" clicking/typing, one "Navigator" planning and reading
+            the Python aloud, swapping every level). Use the <strong>World Map</strong> to target specific worlds for
+            15-minute starters, or set 3-star efficiency targets as extension challenges for faster finishers.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🏆</span>
+          <h3>Differentiation &amp; Next Steps</h3>
+          <p>
+            Every level supports multiple valid paths: 1 star rewards a working algorithm, while 2–3 stars encourage
+            refactoring and elegance. Learners who complete World 5 (or want open-ended creative projects) can copy
+            their Python straight into <a href="pythoncopy.html">Python Code Lab</a> to experiment with variables,
+            user input, and custom artwork.
+          </p>
+        </article>
+      </div>
+
+      <div class="teacher-banner">
+        <h3>📜 Celebration &amp; Progress Evidence (No Logins Needed)</h3>
+        <p>
+          Learners can track up to 120 stars, 8 achievement badges, and 5 unlockable turtle skins inside the progress
+          panel—and generate a printable <strong>PDF certificate</strong> locally in their browser once they have
+          completed levels. No student accounts or teacher dashboards are required.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Privacy & Safety -->
+    <section id="privacy" class="guide-section">
+      <h2 class="section-title">Privacy &amp; Safe Local Design</h2>
+      <div class="card">
+        <p>
+          Turtle Quest is designed to run <strong>locally in the browser</strong> with children's privacy in mind:
+        </p>
+        <ul class="prompt-list" style="margin-top:10px;">
+          <li><strong>No accounts or logins:</strong> Children do not sign in, and no personal details are collected.
+          </li>
+          <li><strong>Local progress only:</strong> Completed levels, stars, badges, and saved code are stored only in
+            this browser's local storage on the device.</li>
+          <li><strong>Local PDF certificates:</strong> If a learner enters a name for a printable certificate, the PDF
+            is built entirely on their device and is never uploaded to a server.</li>
+          <li><strong>Minimal external requests:</strong> The game uses system fonts, local artwork, and
+            browser-generated sound effects. See the <a href="privacy.html">Privacy Notice</a> for full site details.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Made with ❤️ for better thinking. If it helped you, support the project.
+      <a href="https://wise.com/pay/me/jamesphilipj" target="_blank" rel="noopener noreferrer"><strong>Buy me a
+          tea</strong></a>.
+    </p>
+    <p><a href="privacy.html">Privacy Notice</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const btnTheme = document.getElementById('btnTheme');
+      const STORAGE_KEY = 'jsfun.turtlequest.v1';
+
+      function getInitialTheme() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.theme === 'dark' || parsed.theme === 'light') {
+              return parsed.theme;
+            }
+          }
+        } catch (_) { /* ignore storage errors */ }
+        return 'light';
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (btnTheme) {
+          btnTheme.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+        }
+      }
+
+      let currentTheme = getInitialTheme();
+      applyTheme(currentTheme);
+
+      if (btnTheme) {
+        btnTheme.addEventListener('click', function () {
+          currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          applyTheme(currentTheme);
+        });
+      }
+    })();
+  </script>
+  <script src="privacy.js" data-page="/turtlepuzzles-guide.html" defer></script>
+</body>
+
+</html>
