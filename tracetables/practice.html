@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Generator – Trace Master 9618</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="inner">
+      <a class="brand" href="index.html">Trace Master <span>9618</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Past Papers</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="practice.html">Practice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Practice Generator</h1>
+      <p>Generate original trace table questions in the style of Cambridge 9618 Paper 2. Every answer key is produced by running the algorithm, so it is always consistent with the pseudocode.</p>
+    </header>
+
+    <div class="notice">
+      <strong>Practice marking only.</strong> These are original practice questions, not official Cambridge questions, and the marking below is a simple practice scheme – not official Cambridge marking.
+    </div>
+
+    <!-- Settings -->
+    <section class="card">
+      <div class="settings">
+        <div class="field">
+          <label for="level">Difficulty</label>
+          <select id="level">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate" selected>Intermediate</option>
+            <option value="advanced">Advanced</option>
+            <option value="exam">Exam Standard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Topics <span style="font-weight:400;color:var(--muted)">(choose one or more)</span></label>
+          <div class="checks" id="topics">
+            <label><input type="checkbox" value="variables"> Variables</label>
+            <label><input type="checkbox" value="selection"> Selection</label>
+            <label><input type="checkbox" value="loops"> Loops</label>
+            <label><input type="checkbox" value="nested"> Nested loops</label>
+            <label><input type="checkbox" value="arrays"> Arrays</label>
+            <label><input type="checkbox" value="moddiv"> MOD / DIV</label>
+            <label><input type="checkbox" value="mixed" checked> Mixed concepts</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Marking mode</label>
+          <div class="radios">
+            <label><input type="radio" name="mode" value="auto" checked> Automatic marking</label>
+            <label><input type="radio" name="mode" value="self"> Self-marking</label>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="generate-btn">Generate question</button>
+      </div>
+    </section>
+
+    <!-- Question -->
+    <section class="card hidden" id="question-card">
+      <div class="card-title-row">
+        <div>
+          <h2 id="q-title">Question</h2>
+          <div class="badges" id="q-badges"></div>
+        </div>
+      </div>
+      <p id="q-note" class="notice info hidden"></p>
+      <p id="q-scenario"></p>
+      <div id="q-array"></div>
+      <div class="grid-2">
+        <div>
+          <h3>Pseudocode</h3>
+          <div id="q-code"></div>
+        </div>
+        <div>
+          <p class="instruction"><span id="q-instruction"></span> <span class="marks-label" id="q-marks"></span></p>
+          <div id="student-table"></div>
+          <div class="legend hidden" id="legend">
+            <span><i style="background:var(--good-bg)"></i>correct</span>
+            <span><i style="background:var(--bad-bg)"></i>incorrect (correct value shown)</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="submit-btn">Submit answers</button>
+            <button class="btn secondary" id="clear-btn">Clear table</button>
+            <button class="btn secondary" id="reveal-btn">Reveal answer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automatic marking result -->
+      <div id="result" class="hidden" style="margin-top:22px">
+        <h3>Your result</h3>
+        <div class="result-summary" id="result-stats"></div>
+        <ul class="feedback-list" id="result-feedback"></ul>
+        <p id="result-saved" style="color:var(--muted);font-size:0.9rem;margin-top:10px"></p>
+      </div>
+
+      <!-- Answer key -->
+      <div id="answer-area" class="hidden" style="margin-top:22px">
+        <h3>Answer key</h3>
+        <div id="answer-table"></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:8px">Values can sometimes sit on slightly different rows and still be correct. What matters is that each column's values appear in the right order.</p>
+      </div>
+
+      <!-- Self-marking -->
+      <div id="self-mark" class="hidden" style="margin-top:18px">
+        <h3>Mark your own answer</h3>
+        <p>Compare your table with the answer key. Give yourself 1 mark for each column whose values are all correct and in the right order.</p>
+        <div class="filters">
+          <div class="field">
+            <label for="self-score">Your score</label>
+            <input type="number" id="self-score" min="0" step="1" style="width:100px">
+          </div>
+          <div><span id="self-max"></span></div>
+          <button class="btn" id="self-save-btn">Save score</button>
+        </div>
+        <p id="self-saved" style="color:var(--muted);font-size:0.9rem;margin-top:10px"></p>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="card">
+      <div class="card-title-row">
+        <h2>Your progress</h2>
+        <button class="btn danger" id="clear-history-btn">Clear history</button>
+      </div>
+      <div class="result-summary" id="progress-stats"></div>
+      <div id="history"></div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:10px">Scores are saved in this browser only (localStorage). No account is needed.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">Trace Master 9618 · Independent revision site, not affiliated with Cambridge International. Practice questions are original.</footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/practice.js"></script>
+</body>
+</html>

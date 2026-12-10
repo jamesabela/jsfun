@@ -1,7 +1,7 @@
 {
   "$schema": "./usefulresources.schema.json",
   "version": "1.0.0",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-10",
   "topics": [
     {
       "id": "general",
@@ -1986,6 +1986,32 @@
           "isExternal": false
         },
         {
+          "title": "Trace Table Practice",
+          "url": "https://ians.site/tracetable/",
+          "desc": "Interactive trace table practice site for stepping through algorithms and tracking variables. By Ian.",
+          "tag": "iGCSE / A-Level",
+          "topics": [
+            "computing"
+          ],
+          "author": "Ian",
+          "tutorialVideo": null,
+          "isExternal": true,
+          "dateAdded": "2026-12-10"
+        },
+        {
+          "title": "Trace Tables (Trace Master 9618)",
+          "url": "https://jamesabela.github.io/jsfun/tracetables/index.html",
+          "desc": "Interactive Cambridge AS & A Level (9618) Paper 2 trace table revision site with worked sample questions, a step-by-step learning guide, and an auto-marked practice generator. By Adit, Akshaan & Kwanha (관하).",
+          "tag": "A-Level",
+          "topics": [
+            "computing"
+          ],
+          "author": "Adit, Akshaan & Kwanha (관하)",
+          "tutorialVideo": null,
+          "isExternal": false,
+          "dateAdded": "2026-12-10"
+        },
+        {
           "title": "While Loop",
           "url": "https://jamesabela.github.io/jsfun/pythoncopy?url=https://gist.githubusercontent.com/jamesabela/53cc928fd03720c0803839b31bcda287/raw/635a2c7b12a1a6af75623d65d41889e8e1bbce96/whileloop.py",
           "desc": "Pre-condition indefinite iteration with while.",
@@ -2063,6 +2089,26 @@
           "author": "Sethi De Clercq",
           "tutorialVideo": null,
           "isExternal": true
+        }
+      ]
+    },
+    {
+      "category": "Christmas",
+      "description": "Festive computing activities, unplugged puzzles, and seasonal computational thinking resources.",
+      "tutorialVideo": null,
+      "tools": [
+        {
+          "title": "Christmas Computing (Teaching London Computing)",
+          "url": "https://teachinglondoncomputing.org/christmas-computing/",
+          "desc": "Festive unplugged computing activities, pixel puzzles, algorithmic doodle art, and seasonal computational thinking resources from Teaching London Computing (CS4FN). Courtesy of Levi Stahl.",
+          "tag": "All ages",
+          "topics": [
+            "computing"
+          ],
+          "author": "Teaching London Computing (courtesy of Levi Stahl)",
+          "tutorialVideo": null,
+          "isExternal": true,
+          "dateAdded": "2026-12-10"
         }
       ]
     },
@@ -4732,6 +4778,32 @@
             "isExternal": false
           },
           {
+            "title": "Trace Table Practice",
+            "url": "https://ians.site/tracetable/",
+            "desc": "Interactive trace table practice site for stepping through algorithms and tracking variables. By Ian.",
+            "tag": "iGCSE / A-Level",
+            "topics": [
+              "computing"
+            ],
+            "author": "Ian",
+            "tutorialVideo": null,
+            "isExternal": true,
+            "dateAdded": "2026-12-10"
+          },
+          {
+            "title": "Trace Tables (Trace Master 9618)",
+            "url": "https://jamesabela.github.io/jsfun/tracetables/index.html",
+            "desc": "Interactive Cambridge AS & A Level (9618) Paper 2 trace table revision site with worked sample questions, a step-by-step learning guide, and an auto-marked practice generator. By Adit, Akshaan & Kwanha (관하).",
+            "tag": "A-Level",
+            "topics": [
+              "computing"
+            ],
+            "author": "Adit, Akshaan & Kwanha (관하)",
+            "tutorialVideo": null,
+            "isExternal": false,
+            "dateAdded": "2026-12-10"
+          },
+          {
             "title": "While Loop",
             "url": "https://jamesabela.github.io/jsfun/pythoncopy?url=https://gist.githubusercontent.com/jamesabela/53cc928fd03720c0803839b31bcda287/raw/635a2c7b12a1a6af75623d65d41889e8e1bbce96/whileloop.py",
             "desc": "Pre-condition indefinite iteration with while.",
@@ -4809,6 +4881,26 @@
             "author": "Sethi De Clercq",
             "tutorialVideo": null,
             "isExternal": true
+          }
+        ]
+      },
+      {
+        "category": "Christmas",
+        "description": "Festive computing activities, unplugged puzzles, and seasonal computational thinking resources.",
+        "tutorialVideo": null,
+        "tools": [
+          {
+            "title": "Christmas Computing (Teaching London Computing)",
+            "url": "https://teachinglondoncomputing.org/christmas-computing/",
+            "desc": "Festive unplugged computing activities, pixel puzzles, algorithmic doodle art, and seasonal computational thinking resources from Teaching London Computing (CS4FN). Courtesy of Levi Stahl.",
+            "tag": "All ages",
+            "topics": [
+              "computing"
+            ],
+            "author": "Teaching London Computing (courtesy of Levi Stahl)",
+            "tutorialVideo": null,
+            "isExternal": true,
+            "dateAdded": "2026-12-10"
           }
         ]
       }

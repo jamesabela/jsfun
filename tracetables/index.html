@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Past Papers – Trace Master 9618</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="inner">
+      <a class="brand" href="index.html">Trace Master <span>9618</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Past Papers</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="practice.html">Practice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Past Papers &amp; Worked Solutions</h1>
+      <p>Trace table questions for Cambridge International AS &amp; A Level Computer Science (9618) Paper 2. Try each table yourself, then reveal the completed table and a line-by-line explanation.</p>
+      <div class="btn-row" style="margin-top:6px">
+        <a class="btn secondary" href="learn.html">New to trace tables? Start with the guide</a>
+        <a class="btn" href="practice.html">Generate a practice question</a>
+      </div>
+    </header>
+
+    <div class="notice">
+      The questions currently listed are <strong>original sample questions written in the style of Paper 2</strong>. They are not official Cambridge questions. You can add official questions you are authorised to use in <code>js/data/past-questions.js</code>.
+    </div>
+
+    <section class="card">
+      <div class="filters">
+        <div class="field">
+          <label for="f-search">Search</label>
+          <input type="search" id="f-search" placeholder="e.g. bubble, DIV, procedure" style="width:240px">
+        </div>
+        <div class="field">
+          <label for="f-topic">Topic</label>
+          <select id="f-topic"><option value="">All topics</option></select>
+        </div>
+        <div class="field">
+          <label for="f-level">Difficulty</label>
+          <select id="f-level"><option value="">All levels</option></select>
+        </div>
+        <div class="field">
+          <label for="f-source">Source / year</label>
+          <select id="f-source"><option value="">All sources</option></select>
+        </div>
+        <button class="btn secondary" id="f-reset">Reset</button>
+      </div>
+      <p id="f-count" style="color:var(--muted);font-size:0.9rem;margin:12px 0 0"></p>
+    </section>
+
+    <div id="question-list"></div>
+  </main>
+
+  <footer class="site-footer">Trace Master 9618 · Independent revision site, not affiliated with Cambridge International.</footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/data/past-questions.js"></script>
+  <script src="js/past-papers.js"></script>
+</body>
+</html>

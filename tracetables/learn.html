@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn – Trace Master 9618</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="inner">
+      <a class="brand" href="index.html">Trace Master <span>9618</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Past Papers</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="practice.html">Practice</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>How to Solve Trace Table Questions</h1>
+      <p>A short, structured guide for Cambridge 9618 Paper 2. Work through it in order the first time, then use the exam tips and checklist before every practice question.</p>
+    </header>
+
+    <div class="learn-layout">
+      <aside class="toc">
+        <h3>1. Understanding</h3>
+        <ul>
+          <li><a href="#what">What a trace table is</a></li>
+          <li><a href="#columns">Setting up the columns</a></li>
+        </ul>
+        <h3>2. Method</h3>
+        <ul>
+          <li><a href="#method">The 7-step method</a></li>
+          <li><a href="#demo">Try it: step through</a></li>
+        </ul>
+        <h3>3. Concepts</h3>
+        <ul>
+          <li><a href="#loops">FOR, WHILE, REPEAT</a></li>
+          <li><a href="#nested">Nested loops</a></li>
+          <li><a href="#selection">IF and ELSE</a></li>
+          <li><a href="#moddiv">MOD and DIV</a></li>
+          <li><a href="#arrays">Arrays</a></li>
+          <li><a href="#counters">Counters and accumulators</a></li>
+          <li><a href="#boolean">Boolean expressions</a></li>
+          <li><a href="#subroutines">Functions and procedures</a></li>
+        </ul>
+        <h3>4. Exam tips</h3>
+        <ul>
+          <li><a href="#offbyone">Off-by-one errors</a></li>
+          <li><a href="#order">Execution order</a></li>
+          <li><a href="#timing">Recording at the right time</a></li>
+          <li><a href="#termination">Loop termination</a></li>
+          <li><a href="#losing">Why marks are lost</a></li>
+          <li><a href="#checklist">Final checklist</a></li>
+        </ul>
+      </aside>
+
+      <div>
+        <!-- ============ PART 1 ============ -->
+        <section class="card lesson" id="what">
+          <h2><span class="num-tag">1.1</span>What a trace table is</h2>
+          <p>A <strong>trace table</strong> records the values of variables as an algorithm runs, step by step. You act as the computer: you follow the pseudocode one line at a time and write down every value that changes.</p>
+          <p>Examiners use trace tables to check that you can <em>read</em> an algorithm precisely – that you know exactly when a loop stops, which branch of an IF runs and what each assignment does.</p>
+          <div class="two-col">
+            <div>
+<pre class="src">DECLARE Total : INTEGER
+DECLARE Count : INTEGER
+Total ← 0
+FOR Count ← 1 TO 3
+   Total ← Total + Count
+NEXT Count
+OUTPUT Total</pre>
+            </div>
+            <div>
+              <table class="trace">
+                <thead><tr><th>Count</th><th>Total</th><th>OUTPUT</th></tr></thead>
+                <tbody>
+                  <tr><td class="static"></td><td class="static">0</td><td class="static"></td></tr>
+                  <tr><td class="static">1</td><td class="static">1</td><td class="static"></td></tr>
+                  <tr><td class="static">2</td><td class="static">3</td><td class="static"></td></tr>
+                  <tr><td class="static">3</td><td class="static">6</td><td class="static">6</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p style="margin-top:12px">Each <strong>column</strong> tracks one variable (or the output). Reading <em>down</em> a column shows every value that variable held, in order. Reading <em>across</em> a row shows what happened at roughly the same stage of the algorithm.</p>
+          <div class="tip"><strong>Key idea:</strong> only write a value when it is <em>assigned</em>. A blank cell means "unchanged since the last value above it".</div>
+        </section>
+
+        <section class="card lesson" id="columns">
+          <h2><span class="num-tag">1.2</span>Identifying variables and setting up columns</h2>
+          <p>In most exam questions the column headings are given. Before you start, match each heading to the pseudocode:</p>
+          <ul>
+            <li>Start with the <code>DECLARE</code> statements. In Cambridge pseudocode every variable is declared with its data type, e.g. <code>DECLARE Count : INTEGER</code>, so the declarations list every variable the program uses. A declaration does not give a value, so it adds nothing to the trace table.</li>
+            <li>Find every line where that variable is on the <strong>left of ←</strong>. Those are the only places its column changes.</li>
+            <li>An <code>INPUT</code> statement also changes a variable – the next value from the input list goes into that column.</li>
+            <li>An <code>OUTPUT</code> column records what is displayed, in the order it is displayed.</li>
+            <li>Array elements such as <code>Arr[3]</code> can have their own columns. Only write in <code>Arr[3]</code> when that element is assigned.</li>
+            <li>Parameters of a function or procedure get a value when the subroutine is called.</li>
+          </ul>
+          <p>If you are drawing your own table, put the columns in the order the variables are first assigned. That keeps each row reading naturally from left to right.</p>
+        </section>
+
+        <!-- ============ PART 2 ============ -->
+        <section class="card lesson" id="method">
+          <h2><span class="num-tag">2</span>The 7-step method</h2>
+          <p>Use the same method for every question, including ones that look unfamiliar.</p>
+          <ol class="steps">
+            <li><strong>Read and understand the pseudocode.</strong> Before writing anything, read it all once. Mark where each loop starts and ends (<code>FOR … NEXT</code>, <code>WHILE … ENDWHILE</code>, <code>REPEAT … UNTIL</code>) and where each <code>IF</code> ends. Note any subroutine definitions – they do nothing until they are called.</li>
+            <li><strong>Identify the variables and their initial values.</strong> The <code>DECLARE</code> lines list every variable and its type: INTEGER, REAL, STRING, CHAR, BOOLEAN or an ARRAY. The type tells you what kind of value to write, e.g. TRUE/FALSE for a BOOLEAN. Then look for assignments before the first loop (e.g. <code>Count ← 0</code>) and for input values given in the question. Variables with no initial value usually get one later, from <code>INPUT</code> or a FOR loop.</li>
+            <li><strong>Set up the trace table.</strong> Check the given column headings against the variables you found. Write initial values in the first row.</li>
+            <li><strong>Execute the algorithm line by line.</strong> Start at the first line of the main program and move one line at a time. Never jump ahead because you "can see what it does".</li>
+            <li><strong>Record variable changes.</strong> Each time a variable is assigned, write its new value in its column. Work out the right-hand side using the values the variables have <em>at that moment</em>.</li>
+            <li><strong>Evaluate conditions and loops.</strong> Each time you reach an <code>IF</code>, <code>WHILE</code> or <code>UNTIL</code>, substitute the current values and decide TRUE or FALSE. Write the working in the margin if it helps, e.g. <code>7 > 5 → TRUE</code>.</li>
+            <li><strong>Check final values and outputs.</strong> Count the iterations. Is the final loop counter right? Did every OUTPUT statement produce an entry, in the right order? Did you stop at the right time?</li>
+          </ol>
+        </section>
+
+        <section class="card lesson" id="demo">
+          <h2><span class="num-tag">2.1</span>Try it: step through an algorithm</h2>
+          <p>The input values are <strong>7, 2, 9</strong>. Press <em>Next step</em> to execute one line at a time. Watch which line is highlighted and how the trace table fills in.</p>
+          <div class="grid-2">
+            <div id="demo-code"></div>
+            <div>
+              <div id="demo-table"></div>
+              <div class="demo-vars" id="demo-vars"></div>
+              <p class="demo-note" id="demo-note">Press <em>Next step</em> to begin.</p>
+              <div class="btn-row">
+                <button class="btn secondary" id="demo-back">◀ Back</button>
+                <button class="btn" id="demo-next">Next step ▶</button>
+                <button class="btn secondary" id="demo-reset">Restart</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PART 3 ============ -->
+        <section class="card lesson" id="loops">
+          <h2><span class="num-tag">3.1</span>FOR, WHILE and REPEAT UNTIL loops</h2>
+          <div class="two-col">
+            <div>
+              <h3>FOR (count-controlled)</h3>
+<pre class="src">DECLARE Index : INTEGER
+FOR Index ← 1 TO 4
+   OUTPUT Index * 2
+NEXT Index</pre>
+              <p>Runs a fixed number of times. The counter is set automatically and increases by 1 each time (or by the <code>STEP</code> value, e.g. <code>STEP -1</code> counts down). Here the loop runs 4 times: 1, 2, 3, 4.</p>
+            </div>
+            <div>
+              <h3>WHILE (pre-condition)</h3>
+<pre class="src">DECLARE Num : INTEGER
+DECLARE Total : INTEGER
+Total ← 0
+INPUT Num
+WHILE Num &lt;&gt; -1
+   Total ← Total + Num
+   INPUT Num
+ENDWHILE</pre>
+              <p>The condition is checked <strong>before</strong> each iteration. If it is FALSE the first time, the body runs <strong>zero</strong> times. The loop continues <em>while</em> the condition is TRUE.</p>
+            </div>
+          </div>
+          <h3>REPEAT … UNTIL (post-condition)</h3>
+<pre class="src">DECLARE Value : INTEGER
+Value ← 3
+REPEAT
+   Value ← Value * 2
+UNTIL Value &gt; 50</pre>
+          <p>The condition is checked <strong>after</strong> each iteration, so the body always runs <strong>at least once</strong>. The loop stops when the condition becomes TRUE – the opposite of WHILE.</p>
+          <div class="trap"><strong>Trap:</strong> WHILE continues while TRUE; REPEAT UNTIL <em>stops</em> when TRUE. Read the keyword before you evaluate the condition.</div>
+        </section>
+
+        <section class="card lesson" id="nested">
+          <h2><span class="num-tag">3.2</span>Nested loops</h2>
+<pre class="src">DECLARE Outer : INTEGER
+DECLARE Inner : INTEGER
+FOR Outer ← 1 TO 2
+   FOR Inner ← 1 TO 3
+      OUTPUT Outer * Inner
+   NEXT Inner
+NEXT Outer</pre>
+          <p>The inner loop runs <strong>completely</strong> for every single iteration of the outer loop. Here the inner loop runs 3 times for each of the 2 outer iterations: 6 outputs in total (1, 2, 3, 2, 4, 6).</p>
+          <p>Each time the outer loop moves on, the inner loop starts again from its start value. Track the two counters independently. Watch for inner loops whose start or end depends on the outer counter, e.g. <code>FOR Inner ← Outer TO 4</code>. These run a different number of times on each outer iteration.</p>
+        </section>
+
+        <section class="card lesson" id="selection">
+          <h2><span class="num-tag">3.3</span>IF and ELSE</h2>
+<pre class="src">DECLARE Mark : INTEGER
+DECLARE Grade : STRING
+INPUT Mark
+IF Mark &gt;= 70
+   THEN
+      Grade ← "A"
+   ELSE
+      IF Mark &gt;= 50
+         THEN
+            Grade ← "B"
+         ELSE
+            Grade ← "C"
+      ENDIF
+ENDIF</pre>
+          <p>Exactly one branch runs. For a <strong>nested IF</strong>, the inner IF is only reached if the outer condition was FALSE (because it is inside the ELSE). With Mark = 70 the first condition, <code>70 >= 70</code>, is TRUE, so Grade is "A" and the inner IF is skipped completely.</p>
+          <h3>CASE</h3>
+<pre class="src">DECLARE Choice : CHAR
+DECLARE Balance : INTEGER
+Balance ← 50
+INPUT Choice
+CASE OF Choice
+   'D' : Balance ← Balance + 20
+   'W' : Balance ← Balance - 30
+   OTHERWISE : OUTPUT "Invalid"
+ENDCASE</pre>
+          <p>CASE compares one value against each label in turn and runs only the first branch that matches. If no label matches, the <code>OTHERWISE</code> branch runs (if there is one). Anything after <code>ENDCASE</code> runs every time, whichever branch was taken.</p>
+          <div class="trap"><strong>Trap:</strong> boundary values. <code>&gt;=</code> includes the boundary and <code>&gt;</code> does not. Exam questions often include a value exactly on the boundary to test this.</div>
+        </section>
+
+        <section class="card lesson" id="moddiv">
+          <h2><span class="num-tag">3.4</span>MOD and DIV</h2>
+          <p><code>DIV(ThisNum, ThisDiv)</code> gives the whole-number part of a division. <code>MOD(ThisNum, ThisDiv)</code> gives the remainder. You may also see them written as operators, e.g. <code>17 DIV 5</code> and <code>17 MOD 5</code>.</p>
+          <div class="two-col">
+            <table class="trace">
+              <thead><tr><th>Expression</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td class="static">DIV(17, 5)</td><td class="static">3</td></tr>
+                <tr><td class="static">MOD(17, 5)</td><td class="static">2</td></tr>
+                <tr><td class="static">DIV(4, 10)</td><td class="static">0</td></tr>
+                <tr><td class="static">MOD(4, 10)</td><td class="static">4</td></tr>
+                <tr><td class="static">MOD(12, 2)</td><td class="static">0 (12 is even)</td></tr>
+              </tbody>
+            </table>
+            <div>
+              <p><strong>Common uses</strong></p>
+              <ul>
+                <li><code>MOD(Number, 10)</code> – the last digit of a number</li>
+                <li><code>DIV(Number, 10)</code> – removes the last digit</li>
+                <li><code>MOD(X, 2) = 0</code> – tests whether X is even</li>
+                <li><code>MOD(X, N) = 0</code> – tests whether X is a multiple of N</li>
+              </ul>
+            </div>
+          </div>
+          <div class="trap"><strong>Trap:</strong> DIV never rounds up. <code>DIV(19, 10)</code> is 1, not 2. And <code>/</code> is ordinary division, which can give a decimal: <code>19 / 10</code> is 1.9.</div>
+        </section>
+
+        <section class="card lesson" id="arrays">
+          <h2><span class="num-tag">3.5</span>Arrays</h2>
+<pre class="src">DECLARE Data : ARRAY[1:5] OF INTEGER
+DECLARE Index : INTEGER
+FOR Index ← 1 TO 5
+   Data[Index] ← Index * 3
+NEXT Index
+Data[2] ← Data[1] + Data[5]</pre>
+          <p>Cambridge arrays are declared with their bounds, here 1 to 5, so the first element is <code>Data[1]</code>. Always check the lower bound in the declaration – do not assume 0.</p>
+          <p>To evaluate <code>Data[Index]</code>, first work out the index, then look up that element. Above, the loop fills the array with 3, 6, 9, 12, 15. The last line then sets <code>Data[2]</code> to 3 + 15 = 18.</p>
+          <p>2D arrays use two indices, e.g. <code>Grid[Row, Col]</code>. The first is the row and the second is the column.</p>
+          <div class="trap"><strong>Trap:</strong> confusing the index with the value. With <code>Index = 2</code>, <code>Data[Index]</code> is 6, not 2.</div>
+        </section>
+
+        <section class="card lesson" id="counters">
+          <h2><span class="num-tag">3.6</span>Counters and accumulators</h2>
+<pre class="src">DECLARE Count : INTEGER
+DECLARE Total : INTEGER
+DECLARE Index : INTEGER
+DECLARE Num : INTEGER
+Count ← 0
+Total ← 0
+FOR Index ← 1 TO 4
+   INPUT Num
+   Count ← Count + 1
+   Total ← Total + Num
+NEXT Index</pre>
+          <p>A <strong>counter</strong> goes up by a fixed amount (usually 1) to count how many times something happens. An <strong>accumulator</strong> (running total) adds a different value each time. Both must be <strong>initialised</strong> before the loop. If the initialisation is <em>inside</em> a loop, the variable resets on every iteration – record each reset.</p>
+          <p>A <strong>flag</strong> is a Boolean variable that records whether something has happened, e.g. <code>Found ← TRUE</code> or <code>Swapped ← TRUE</code>.</p>
+        </section>
+
+        <section class="card lesson" id="boolean">
+          <h2><span class="num-tag">3.7</span>Boolean expressions</h2>
+          <p>Conditions evaluate to TRUE or FALSE. Work them out one part at a time with the current values.</p>
+<pre class="src">DECLARE Data : ARRAY[1:5] OF INTEGER
+DECLARE Found : BOOLEAN
+DECLARE Index : INTEGER
+Found ← FALSE
+Index ← 1
+WHILE Found = FALSE AND Index &lt;= 5
+   IF Data[Index] = 99
+      THEN
+         Found ← TRUE
+      ELSE
+         Index ← Index + 1
+   ENDIF
+ENDWHILE</pre>
+          <ul>
+            <li><code>AND</code> – TRUE only if <strong>both</strong> parts are TRUE.</li>
+            <li><code>OR</code> – TRUE if <strong>at least one</strong> part is TRUE.</li>
+            <li><code>NOT</code> – reverses TRUE and FALSE.</li>
+            <li><code>=</code> is comparison in a condition; <code>←</code> is assignment. <code>&lt;&gt;</code> means "not equal to".</li>
+          </ul>
+          <p>Example: if 99 is not in the array, Index eventually becomes 6 while Found is still FALSE. Then <code>Found = FALSE</code> is TRUE but <code>Index &lt;= 5</code> is FALSE. TRUE AND FALSE is FALSE, so the loop stops.</p>
+          <div class="tip">Write Boolean values in a trace table as <strong>TRUE</strong> or <strong>FALSE</strong>, matching the pseudocode, rather than Yes/No or 1/0.</div>
+        </section>
+
+        <section class="card lesson" id="subroutines">
+          <h2><span class="num-tag">3.8</span>Functions and procedures</h2>
+<pre class="src">FUNCTION Square(N : INTEGER) RETURNS INTEGER
+   RETURN N * N
+ENDFUNCTION
+
+PROCEDURE AddOn(BYREF Total : INTEGER, BYVAL Amount : INTEGER)
+   Total ← Total + Amount
+ENDPROCEDURE
+
+DECLARE Result : INTEGER
+DECLARE Sum : INTEGER
+Result ← Square(4)
+Sum ← 10
+CALL AddOn(Sum, Result)</pre>
+          <ul>
+            <li>Execution starts at the <strong>main program</strong> (<code>Result ← Square(4)</code>). Definitions are skipped until they are called.</li>
+            <li>When a subroutine is called, each parameter receives the value of the matching argument, in order. Here N = 4.</li>
+            <li>A <strong>function</strong> returns a value with <code>RETURN</code>; that value is used where the call appears. Result = 16.</li>
+            <li>A <strong>procedure</strong> is run with <code>CALL</code> and does not return a value.</li>
+            <li><code>BYVAL</code> passes a copy – changes inside the subroutine do not affect the original. <code>BYREF</code> passes a reference – changes <em>do</em> affect the original. After the call above, Sum is 26.</li>
+            <li>Variables declared inside a subroutine are <strong>local</strong>; they only exist while it runs.</li>
+          </ul>
+        </section>
+
+        <!-- ============ PART 4 ============ -->
+        <section class="card lesson" id="offbyone">
+          <h2><span class="num-tag">4.1</span>Avoiding off-by-one errors</h2>
+          <p>Most lost marks come from doing one iteration too many or too few. Check these each time:</p>
+          <ul>
+            <li><code>FOR I ← 1 TO 5</code> runs 5 times. <code>FOR I ← 0 TO 5</code> runs 6 times. <code>FOR I ← 2 TO 5</code> runs 4 times.</li>
+            <li><code>WHILE Count &lt; 5</code> and <code>WHILE Count &lt;= 5</code> differ by one iteration.</li>
+            <li>Find where the counter starts and whether it is increased before or after it is used.</li>
+          </ul>
+          <div class="tip"><strong>Quick check:</strong> count the rows for your loop counter. Does that match the number of iterations you expect?</div>
+        </section>
+
+        <section class="card lesson" id="order">
+          <h2><span class="num-tag">4.2</span>Following execution order</h2>
+          <p>Statements run in the order written, so the order inside a loop body matters:</p>
+          <div class="two-col">
+<pre class="src">DECLARE Count : INTEGER
+DECLARE Total : INTEGER
+Count ← 1
+Total ← 0
+Total ← Total + Count
+Count ← Count + 1</pre>
+<pre class="src">DECLARE Count : INTEGER
+DECLARE Total : INTEGER
+Count ← 1
+Total ← 0
+Count ← Count + 1
+Total ← Total + Count</pre>
+          </div>
+          <p>Starting from Count = 1 and Total = 0, the left version sets Total to 1. The right version sets Total to 2, because Count has already changed. Always use the value a variable has <strong>at the moment</strong> the line runs.</p>
+        </section>
+
+        <section class="card lesson" id="timing">
+          <h2><span class="num-tag">4.3</span>Recording values at the correct time</h2>
+          <ul>
+            <li>Record a value <strong>when it is assigned</strong>, not when it is used in a condition.</li>
+            <li>Record a value even if it is the same as before, when the algorithm assigns it again (e.g. <code>Sum ← Sum + 0</code>) – it is still an assignment.</li>
+            <li>Record initial values (e.g. <code>Count ← 0</code>) – they usually form the first row.</li>
+            <li>Record each OUTPUT in the order it happens. An OUTPUT inside a loop produces one entry per iteration.</li>
+            <li>Keep track of which values are <em>intermediate</em> (still changing) and which are <em>final</em>. Questions sometimes ask separately for the final output.</li>
+          </ul>
+        </section>
+
+        <section class="card lesson" id="termination">
+          <h2><span class="num-tag">4.4</span>Understanding loop termination</h2>
+          <ul>
+            <li><strong>WHILE:</strong> after the last iteration, the condition is checked once more and is FALSE. Nothing in the body runs after that.</li>
+            <li><strong>REPEAT UNTIL:</strong> the condition is checked at the end of each pass. When it becomes TRUE, the loop ends straight away.</li>
+            <li><strong>FOR:</strong> the loop ends after the iteration for the final value. In this site's answer keys the counter is recorded only for values the loop body uses (1 to 5 for <code>FOR I ← 1 TO 5</code>). If a question's table expects something different, follow the question.</li>
+            <li><strong>Rogue values:</strong> a terminating value such as -1 is read in but not processed. It normally appears in the input column but is not added to totals.</li>
+            <li><strong>Compound conditions:</strong> a loop with <code>AND</code> stops as soon as <em>either</em> part becomes FALSE. Check which part caused the exit.</li>
+          </ul>
+        </section>
+
+        <section class="card lesson" id="losing">
+          <h2><span class="num-tag">4.5</span>Common reasons for losing marks</h2>
+          <p>This is general advice drawn from how trace tables work. It is not a copy of official Cambridge marking rules.</p>
+          <table class="history">
+            <thead><tr><th>Type of mistake</th><th>Examples</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Computational</strong></td><td>Arithmetic slips; DIV rounded up; MOD confused with DIV; wrong character from MID.</td></tr>
+              <tr><td><strong>Execution order</strong></td><td>Using a variable's new value before it is assigned; evaluating the REPEAT condition at the start; running the inner loop only once.</td></tr>
+              <tr><td><strong>Missing values</strong></td><td>No initial values; skipped iterations; missing the final OUTPUT; not recording a reset inside a loop.</td></tr>
+              <tr><td><strong>Extra values</strong></td><td>One iteration too many; processing the rogue value; outputs written that never happen.</td></tr>
+              <tr><td><strong>Table formatting</strong></td><td>Values in the wrong column; outputs written in the wrong order; text where a number is expected; Yes/No instead of TRUE/FALSE.</td></tr>
+              <tr><td><strong>Pseudocode conventions</strong></td><td>Treating = as assignment; assuming arrays start at 0; misreading <code>&lt;&gt;</code>; forgetting that string comparisons are exact.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card lesson" id="checklist">
+          <h2><span class="num-tag">4.6</span>Final examination checklist</h2>
+          <p>Run through this before you move on to the next question.</p>
+          <ul class="checklist">
+            <li>I recorded every initial value (including values set before the loop).</li>
+            <li>Every column has a value each time that variable was assigned – and nowhere else.</li>
+            <li>I used the input values in the order given, and stopped at the rogue value.</li>
+            <li>My loop counter shows the correct number of iterations (no off-by-one error).</li>
+            <li>I evaluated every condition with the values at that moment, including boundary cases (&gt;= vs &gt;).</li>
+            <li>For nested loops, the inner loop restarted from its start value on every outer iteration.</li>
+            <li>DIV results are whole numbers; MOD results are remainders.</li>
+            <li>Boolean values are written as TRUE / FALSE.</li>
+            <li>Every OUTPUT appears in the OUTPUT column, in the right order.</li>
+            <li>My final values match what the algorithm is meant to do (e.g. the sorted array really is sorted).</li>
+          </ul>
+          <div class="btn-row"><a class="btn" href="practice.html">Put it into practice →</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">Trace Master 9618 · Independent revision site, not affiliated with Cambridge International.</footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/learn.js"></script>
+</body>
+</html>
