@@ -763,19 +763,6 @@
           "isExternal": true
         },
         {
-          "title": "Trace Table Generator",
-          "url": "https://cswithzak.com/tools/trace-table",
-          "desc": "Paste any pseudocode algorithm to automatically generate the complete Cambridge Paper 2 trace table. By Zafar Ali Khan.",
-          "tag": "iGCSE / A-Level",
-          "topics": [
-            "computing"
-          ],
-          "author": "Zafar Ali Khan",
-          "tutorialVideo": null,
-          "isExternal": true,
-          "dateAdded": "2026-11-10"
-        },
-        {
           "title": "Turtle Quest",
           "url": "https://jamesabela.github.io/jsfun/turtlepuzzles.html",
           "desc": "An interactive 40-level Python Turtle programming game across 5 worlds. Press command buttons to generate real Python code with loops, nested loops, and functions.",
@@ -1986,6 +1973,38 @@
           "isExternal": false
         },
         {
+          "title": "While Loop",
+          "url": "https://jamesabela.github.io/jsfun/pythoncopy?url=https://gist.githubusercontent.com/jamesabela/53cc928fd03720c0803839b31bcda287/raw/635a2c7b12a1a6af75623d65d41889e8e1bbce96/whileloop.py",
+          "desc": "Pre-condition indefinite iteration with while.",
+          "tag": "iGCSE",
+          "topics": [
+            "computing"
+          ],
+          "author": "James Abela",
+          "tutorialVideo": null,
+          "isExternal": false
+        }
+      ]
+    },
+    {
+      "category": "Trace Tables",
+      "description": "Interactive trace table generators, worked examples, and practice tools for stepping through pseudocode and assembly algorithms.",
+      "tutorialVideo": null,
+      "tools": [
+        {
+          "title": "Trace Table Generator",
+          "url": "https://cswithzak.com/tools/trace-table",
+          "desc": "Paste any pseudocode algorithm to automatically generate the complete Cambridge Paper 2 trace table. By Zafar Ali Khan.",
+          "tag": "iGCSE / A-Level",
+          "topics": [
+            "computing"
+          ],
+          "author": "Zafar Ali Khan",
+          "tutorialVideo": null,
+          "isExternal": true,
+          "dateAdded": "2026-11-10"
+        },
+        {
           "title": "Trace Table Practice",
           "url": "https://ians.site/tracetable/",
           "desc": "Interactive trace table practice site for stepping through algorithms and tracking variables. By Ian.",
@@ -2001,7 +2020,7 @@
         {
           "title": "Trace Tables (Trace Master 9618)",
           "url": "https://jamesabela.github.io/jsfun/tracetables/index.html",
-          "desc": "Interactive Cambridge AS & A Level (9618) Paper 2 trace table revision site with worked sample questions, a step-by-step learning guide, and an auto-marked practice generator. By Adit, Akshaan & Kwanha (관하).",
+          "desc": "Interactive Cambridge AS & A Level (9618) trace table revision site featuring Paper 2 pseudocode and Paper 1 assembly language questions, worked solutions, a step-by-step guide, and an auto-marked practice generator. By Adit, Akshaan & Kwanha (관하).",
           "tag": "A-Level",
           "topics": [
             "computing"
@@ -2010,18 +2029,6 @@
           "tutorialVideo": null,
           "isExternal": false,
           "dateAdded": "2026-12-10"
-        },
-        {
-          "title": "While Loop",
-          "url": "https://jamesabela.github.io/jsfun/pythoncopy?url=https://gist.githubusercontent.com/jamesabela/53cc928fd03720c0803839b31bcda287/raw/635a2c7b12a1a6af75623d65d41889e8e1bbce96/whileloop.py",
-          "desc": "Pre-condition indefinite iteration with while.",
-          "tag": "iGCSE",
-          "topics": [
-            "computing"
-          ],
-          "author": "James Abela",
-          "tutorialVideo": null,
-          "isExternal": false
         }
       ]
     },
@@ -3555,19 +3562,6 @@
             "isExternal": true
           },
           {
-            "title": "Trace Table Generator",
-            "url": "https://cswithzak.com/tools/trace-table",
-            "desc": "Paste any pseudocode algorithm to automatically generate the complete Cambridge Paper 2 trace table. By Zafar Ali Khan.",
-            "tag": "iGCSE / A-Level",
-            "topics": [
-              "computing"
-            ],
-            "author": "Zafar Ali Khan",
-            "tutorialVideo": null,
-            "isExternal": true,
-            "dateAdded": "2026-11-10"
-          },
-          {
             "title": "Turtle Quest",
             "url": "https://jamesabela.github.io/jsfun/turtlepuzzles.html",
             "desc": "An interactive 40-level Python Turtle programming game across 5 worlds. Press command buttons to generate real Python code with loops, nested loops, and functions.",
@@ -4778,6 +4772,38 @@
             "isExternal": false
           },
           {
+            "title": "While Loop",
+            "url": "https://jamesabela.github.io/jsfun/pythoncopy?url=https://gist.githubusercontent.com/jamesabela/53cc928fd03720c0803839b31bcda287/raw/635a2c7b12a1a6af75623d65d41889e8e1bbce96/whileloop.py",
+            "desc": "Pre-condition indefinite iteration with while.",
+            "tag": "iGCSE",
+            "topics": [
+              "computing"
+            ],
+            "author": "James Abela",
+            "tutorialVideo": null,
+            "isExternal": false
+          }
+        ]
+      },
+      {
+        "category": "Trace Tables",
+        "description": "Interactive trace table generators, worked examples, and practice tools for stepping through pseudocode and assembly algorithms.",
+        "tutorialVideo": null,
+        "tools": [
+          {
+            "title": "Trace Table Generator",
+            "url": "https://cswithzak.com/tools/trace-table",
+            "desc": "Paste any pseudocode algorithm to automatically generate the complete Cambridge Paper 2 trace table. By Zafar Ali Khan.",
+            "tag": "iGCSE / A-Level",
+            "topics": [
+              "computing"
+            ],
+            "author": "Zafar Ali Khan",
+            "tutorialVideo": null,
+            "isExternal": true,
+            "dateAdded": "2026-11-10"
+          },
+          {
             "title": "Trace Table Practice",
             "url": "https://ians.site/tracetable/",
             "desc": "Interactive trace table practice site for stepping through algorithms and tracking variables. By Ian.",
@@ -4793,7 +4819,7 @@
           {
             "title": "Trace Tables (Trace Master 9618)",
             "url": "https://jamesabela.github.io/jsfun/tracetables/index.html",
-            "desc": "Interactive Cambridge AS & A Level (9618) Paper 2 trace table revision site with worked sample questions, a step-by-step learning guide, and an auto-marked practice generator. By Adit, Akshaan & Kwanha (관하).",
+            "desc": "Interactive Cambridge AS & A Level (9618) trace table revision site featuring Paper 2 pseudocode and Paper 1 assembly language questions, worked solutions, a step-by-step guide, and an auto-marked practice generator. By Adit, Akshaan & Kwanha (관하).",
             "tag": "A-Level",
             "topics": [
               "computing"
@@ -4802,18 +4828,6 @@
             "tutorialVideo": null,
             "isExternal": false,
             "dateAdded": "2026-12-10"
-          },
-          {
-            "title": "While Loop",
-            "url": "https://jamesabela.github.io/jsfun/pythoncopy?url=https://gist.githubusercontent.com/jamesabela/53cc928fd03720c0803839b31bcda287/raw/635a2c7b12a1a6af75623d65d41889e8e1bbce96/whileloop.py",
-            "desc": "Pre-condition indefinite iteration with while.",
-            "tag": "iGCSE",
-            "topics": [
-              "computing"
-            ],
-            "author": "James Abela",
-            "tutorialVideo": null,
-            "isExternal": false
           }
         ]
       },
