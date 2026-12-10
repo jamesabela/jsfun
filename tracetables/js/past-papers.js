@@ -132,20 +132,56 @@ function fillCardBody(body, q) {
 }
 
 /* ---------- Filters ---------- */
+function populateTopicOptions(paperFilter) {
+  const select = document.getElementById('f-topic');
+  const prev = select.value;
+  const pool = paperFilter
+    ? PAST_QUESTIONS.filter((q) => String(paperOf(q)) === paperFilter)
+    : PAST_QUESTIONS;
+  const topics = [...new Set(pool.flatMap((q) => q.topics))].sort();
+
+  select.innerHTML = '<option value="">All topics</option>';
+  topics.forEach((t) => {
+    const o = document.createElement('option');
+    o.value = t;
+    o.textContent = t;
+    select.appendChild(o);
+  });
+  select.value = topics.includes(prev) ? prev : '';
+}
+
 function setUpFilters() {
-  const topics = [...new Set(PAST_QUESTIONS.flatMap((q) => q.topics))].sort();
   const levels = LEVEL_ORDER.filter((l) => PAST_QUESTIONS.some((q) => q.difficulty === l));
   const years = [...new Set(PAST_QUESTIONS.map(sourceKey).filter((k) => k !== 'sample'))].sort().reverse();
   const add = (id, value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; document.getElementById(id).appendChild(o); };
-  topics.forEach((t) => add('f-topic', t, t));
+
+  populateTopicOptions('');
   levels.forEach((l) => add('f-level', l, l));
   years.filter((y) => y !== 'official').forEach((y) => add('f-source', y, 'Official – ' + y));
-  if (PAST_QUESTIONS.some((q) => sourceKey(q) === 'official')) add('f-source', 'official', 'Official – year not set');
+  if (PAST_QUESTIONS.some((q) => sourceKey(q) === 'official')) add('f-source', 'official', 'Official past-paper questions');
   if (PAST_QUESTIONS.some((q) => sourceKey(q) === 'sample')) add('f-source', 'sample', 'Original sample questions');
 
-  ['f-search', 'f-paper', 'f-topic', 'f-level', 'f-source'].forEach((id) => document.getElementById(id).addEventListener('input', showQuestions));
+  const paperSelect = document.getElementById('f-paper');
+  const onPaperChange = () => {
+    populateTopicOptions(paperSelect.value);
+    showQuestions();
+  };
+  paperSelect.addEventListener('change', onPaperChange);
+  paperSelect.addEventListener('input', onPaperChange);
+
+  const searchInput = document.getElementById('f-search');
+  searchInput.addEventListener('input', showQuestions);
+  searchInput.addEventListener('search', showQuestions);
+
+  ['f-topic', 'f-level', 'f-source'].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener('change', showQuestions);
+    el.addEventListener('input', showQuestions);
+  });
+
   document.getElementById('f-reset').addEventListener('click', () => {
     ['f-search', 'f-paper', 'f-topic', 'f-level', 'f-source'].forEach((id) => { document.getElementById(id).value = ''; });
+    populateTopicOptions('');
     showQuestions();
   });
 }
@@ -164,7 +200,8 @@ function showQuestions() {
     if (source && sourceKey(q) !== source) return false;
     if (search) {
       const code = q.kind === 'assembly' ? q.program.map((x) => x.ins) : q.code;
-      const text = [q.title, q.scenario, code.join(' '), q.topics.join(' '), sourceText(q)].join(' ').toLowerCase();
+      const kindLabel = q.kind === 'assembly' ? 'assembly paper 1' : 'pseudocode paper 2';
+      const text = [q.title, q.scenario, code.join(' '), q.topics.join(' '), sourceText(q), q.difficulty, kindLabel].join(' ').toLowerCase();
       if (!text.includes(search)) return false;
     }
     return true;
