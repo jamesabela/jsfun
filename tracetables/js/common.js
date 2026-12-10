@@ -22,7 +22,11 @@ const PSEUDO_KEYWORDS = [
   'PROCEDURE', 'ENDPROCEDURE', 'FUNCTION', 'RETURNS', 'RETURN', 'ENDFUNCTION',
   'CALL', 'BYREF', 'BYVAL', 'INPUT', 'OUTPUT', 'AND', 'OR', 'NOT', 'DIV', 'MOD',
   'TRUE', 'FALSE', 'LENGTH', 'MID', 'LEFT', 'RIGHT',
+  'OPENFILE', 'READFILE', 'WRITEFILE', 'CLOSEFILE', 'EOF', 'READ', 'WRITE', 'APPEND',
 ];
+
+/** Which paper a question belongs to (assembly questions are Paper 1). */
+function paperOf(q) { return q.kind === 'assembly' ? 1 : 2; }
 
 /** Turn one line of pseudocode into highlighted HTML. */
 function highlightLine(line) {
@@ -49,12 +53,16 @@ function highlightLine(line) {
 
 /**
  * Render pseudocode lines (array of strings) with line numbers.
+ * lineNumbers (optional) gives the number to print beside each line, so a past paper
+ * can keep its own numbering: '' = continuation of the line above, '⋮' = lines left out.
  * Returns an HTML string.
  */
-function renderPseudocode(lines) {
-  return '<div class="pseudocode">' + lines.map((line, i) =>
-    `<div class="line" data-line="${i + 1}"><span class="ln">${String(i + 1).padStart(2, '0')}</span><span>${highlightLine(line) || ' '}</span></div>`
-  ).join('') + '</div>';
+function renderPseudocode(lines, lineNumbers) {
+  return '<div class="pseudocode">' + lines.map((line, i) => {
+    const num = lineNumbers ? lineNumbers[i] : i + 1;
+    const label = typeof num === 'number' ? String(num).padStart(2, '0') : num;
+    return `<div class="line" data-line="${num}"><span class="ln">${escapeHtml(label)}</span><span>${highlightLine(line) || ' '}</span></div>`;
+  }).join('') + '</div>';
 }
 
 /* ---------------------------------------------------------
@@ -72,10 +80,25 @@ function renderPseudocode(lines) {
  */
 function renderTraceTable(container, question, mode, extraRows) {
   const given = question.givenRows || 0;
-  const rowCount = mode === 'edit' ? question.answer.length + (extraRows || 0) : question.answer.length;
-  let html = '<div class="table-wrap"><table class="trace"><thead><tr>';
-  question.columns.forEach((col) => { html += `<th>${escapeHtml(col)}</th>`; });
-  html += '</tr></thead><tbody>';
+  // In edit mode show at least as many rows as the original paper (tableRows), plus spare rows.
+  // Room for the longest accepted answer (question.alternatives), plus spare rows.
+  const longest = Math.max(question.answer.length, ...(question.alternatives || []).map((a) => a.length));
+  const rowCount = mode === 'edit'
+    ? Math.max(longest + (extraRows || 0), question.tableRows || 0)
+    : question.answer.length;
+  let html = `<div class="table-wrap"><table class="trace${question.format === 'binary' ? ' binary' : ''}"><thead>`;
+  const g = question.groupHeader; // e.g. { label: 'Memory address', start: 2, count: 3 } – a heading over several columns
+  if (g) {
+    html += '<tr>';
+    question.columns.forEach((col, c) => {
+      if (c === g.start) html += `<th colspan="${g.count}">${escapeHtml(g.label)}</th>`;
+      else if (c < g.start || c >= g.start + g.count) html += `<th rowspan="2">${escapeHtml(col)}</th>`;
+    });
+    html += '</tr><tr>' + question.columns.slice(g.start, g.start + g.count).map((col) => `<th>${escapeHtml(col)}</th>`).join('') + '</tr>';
+  } else {
+    html += '<tr>' + question.columns.map((col) => `<th>${escapeHtml(col)}</th>`).join('') + '</tr>';
+  }
+  html += '</thead><tbody>';
   for (let r = 0; r < rowCount; r++) {
     html += '<tr>';
     question.columns.forEach((_, c) => {
@@ -171,6 +194,16 @@ function collapseRepeats(list) {
  * Returns { score, max, percent, columns:[...], cells:{'r,c': {status, correct}}, correctCount, wrongCount, missingCount }
  */
 function markTraceTable(question, studentGrid) {
+  // Some official questions also accept another complete answer (question.alternatives,
+  // e.g. one that includes rows a mark scheme left out). Use whichever scores higher.
+  if (question.alternatives && question.alternatives.length) {
+    const options = [question.answer, ...question.alternatives].map((answer) => markOneAnswer({ ...question, answer }, studentGrid));
+    return options.reduce((best, m) => (m.score > best.score || (m.score === best.score && m.wrongCount < best.wrongCount) ? m : best));
+  }
+  return markOneAnswer(question, studentGrid);
+}
+
+function markOneAnswer(question, studentGrid) {
   const given = question.givenRows || 0;
   const result = { score: 0, max: 0, columns: [], cells: {}, correctCount: 0, wrongCount: 0, missingCount: 0 };
 

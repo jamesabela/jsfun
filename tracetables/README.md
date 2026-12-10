@@ -1,6 +1,6 @@
 # Trace Master 9618 – Trace Table Revision Website
 
-A revision site for Cambridge International AS & A Level Computer Science (9618) Paper 2 trace table questions.
+A revision site for Cambridge International AS & A Level Computer Science (9618) trace table questions: **Paper 2** pseudocode and **Paper 1** assembly language.
 It is built only with HTML, CSS and plain JavaScript. It has no frameworks, no build step and no internet dependencies.
 
 ## Running it
@@ -27,13 +27,32 @@ js/common.js               pseudocode display, trace table rendering, marking
 js/data/past-questions.js  question data for the Past Papers page
 js/past-papers.js          Past Papers page logic
 js/learn.js                code highlighting + step-through demo
-js/templates.js            the 12 practice templates and the question generator
+js/templates.js            the 12 Paper 2 practice templates and the question generator
+js/assembly.js             Paper 1: the instruction set, the assembly simulator, listing display
+js/assembly-templates.js   the 8 Paper 1 practice templates
 js/storage.js              saving and reading scores (localStorage)
 js/practice.js             Practice page logic
 tools/check-templates.js   developer check: node tools/check-templates.js show
 tools/check-marking.js     developer check: node tools/check-marking.js
 tools/check-pseudocode.js  developer check: node tools/check-pseudocode.js
+tools/check-assembly.js    developer check: node tools/check-assembly.js show
+tools/check-assembly-engine.js  developer check: node tools/check-assembly-engine.js
 ```
+
+## Paper 1 assembly language
+
+Assembly questions use **only** the instruction set in `js/assembly.js`, which is copied from the supplied instruction set table. The table covers LDM, LDD, LDI, LDX, LDR, MOV, STO, ADD, SUB, INC, DEC, JMP, CMP, CMI, JPE, JPN, IN, OUT, END, AND, XOR, OR, LSL and LSR, plus labels. The operand forms are enforced too. For example, `LDM` and `CMP` accept only a denary `#n`, while `ADD`/`SUB`/`AND`/`OR`/`XOR` also accept `Bn` and `&n`. Anything else is rejected.
+
+The simulator (`runAssembly`) executes the program and produces the trace table:
+
+- one row per instruction executed, with its address;
+- ACC and IX values when they change;
+- memory columns when `STO` writes to them, with the first row holding their starting contents;
+- the character produced by each `OUT`.
+
+The practice templates, sample questions and Learn page examples all come from this simulator. `tools/check-assembly.js` re-runs every stored Paper 1 question and confirms the saved answer matches.
+
+To add a Paper 1 question, copy one of the `kind: 'assembly'` entries at the end of `js/data/past-questions.js`. Then run `node tools/check-assembly.js`, which prints the correct answer if the stored one differs.
 
 ## How answer keys are produced
 

@@ -19,8 +19,12 @@ function renderArray(array) {
     <div class="table-wrap"><table><tr><th>Index</th>${idx}</tr><tr><th>${escapeHtml(array.name)}</th>${vals}</tr></table></div></div>`;
 }
 
+function selectedPaper() {
+  return Number(document.querySelector('input[name="paper"]:checked').value);
+}
 function selectedTopics() {
-  return [...document.querySelectorAll('#topics input:checked')].map((cb) => cb.value);
+  const box = selectedPaper() === 1 ? '#asm-topics' : '#topics';
+  return [...document.querySelectorAll(`${box} input:checked`)].map((cb) => cb.value);
 }
 function markingMode() {
   return document.querySelector('input[name="mode"]:checked').value;
@@ -28,23 +32,37 @@ function markingMode() {
 
 /* ---------- Generate and display a question ---------- */
 function newQuestion() {
-  const { question, note } = generateQuestion($('level').value, selectedTopics());
+  const paper = selectedPaper();
+  const { question, note } = paper === 1
+    ? generateAsmQuestion($('level').value, selectedTopics())
+    : generateQuestion($('level').value, selectedTopics());
   currentQuestion = question;
   submitted = revealed = saved = false;
 
   $('q-title').textContent = question.title;
   $('q-badges').innerHTML =
     `<span class="badge level">${question.levelName}</span>` +
-    question.topics.map((t) => `<span class="badge">${TOPIC_NAMES[t] || t}</span>`).join('') +
+    `<span class="badge">Paper ${paper}</span>` +
+    question.topics.map((t) => `<span class="badge">${(paper === 1 ? ASM_TOPIC_NAMES[t] : TOPIC_NAMES[t]) || t}</span>`).join('') +
     `<span class="badge source">Original practice question</span>`;
   $('q-note').textContent = note;
   $('q-note').classList.toggle('hidden', !note);
   $('q-scenario').textContent = question.scenario;
-  $('q-array').innerHTML = renderArray(question.array);
-  $('q-code').innerHTML = renderPseudocode(question.code);
-  $('q-instruction').textContent = question.instruction + (question.givenRows ? ' The first row has been completed for you.' : '');
+  if (paper === 1) {
+    // Paper 1: the program and data in memory, plus the instruction set for reference.
+    $('q-array').innerHTML = '';
+    $('q-code-title').textContent = 'Main memory';
+    $('q-code').innerHTML = renderAssemblyListing(question) +
+      `<details class="iset-box" style="margin-top:12px"><summary>Instruction set</summary>${renderInstructionSet()}</details>`;
+  } else {
+    $('q-array').innerHTML = renderArray(question.array);
+    $('q-code-title').textContent = 'Pseudocode';
+    $('q-code').innerHTML = renderPseudocode(question.code);
+  }
+  $('q-instruction').textContent = question.instruction + (question.givenRows && paper === 2 ? ' The first row has been completed for you.' : '');
   $('q-marks').textContent = `[${question.marks}]`;
 
+  $('q-grid').classList.toggle('stacked', question.columns.length >= 8);
   renderTraceTable($('student-table'), question, 'edit', 2);
 
   ['result', 'answer-area', 'self-mark', 'legend'].forEach((id) => $(id).classList.add('hidden'));
@@ -125,6 +143,7 @@ function recordAttempt(score, max, mode) {
     date: new Date().toISOString(),
     title: currentQuestion.title,
     level: currentQuestion.levelName,
+    paper: paperOf(currentQuestion),
     mode,
     score,
     max,
@@ -156,7 +175,7 @@ function renderProgress() {
   const rows = p.attempts.slice(-10).reverse().map((a) => {
     const d = new Date(a.date);
     return `<tr><td>${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
-      <td>${escapeHtml(a.title)}</td><td>${escapeHtml(a.level)}</td><td>${a.mode === 'self' ? 'Self' : 'Auto'}</td>
+      <td>${a.paper === 1 ? 'P1 · ' : 'P2 · '}${escapeHtml(a.title)}</td><td>${escapeHtml(a.level)}</td><td>${a.mode === 'self' ? 'Self' : 'Auto'}</td>
       <td>${a.score} / ${a.max}</td><td>${a.percent}%</td></tr>`;
   }).join('');
   $('history').innerHTML = `<h3 style="margin-top:10px">Recent attempts</h3><div class="table-wrap"><table class="history">
@@ -189,6 +208,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener('change', () => {
     if (currentQuestion && !revealed) $('submit-btn').classList.toggle('hidden', markingMode() === 'self');
   }));
-  // "Mixed concepts" and specific topics: unticking everything falls back to mixed.
+  // Switching paper shows that paper's topics.
+  document.querySelectorAll('input[name="paper"]').forEach((r) => r.addEventListener('change', () => {
+    document.querySelectorAll('.topic-set').forEach((box) => box.classList.toggle('hidden', Number(box.dataset.paper) !== selectedPaper()));
+  }));
   renderProgress();
 });

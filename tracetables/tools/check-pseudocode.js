@@ -32,10 +32,11 @@ const KEYWORDS = new Set([
   'FOR', 'TO', 'STEP', 'NEXT', 'WHILE', 'ENDWHILE', 'REPEAT', 'UNTIL',
   'PROCEDURE', 'ENDPROCEDURE', 'FUNCTION', 'RETURNS', 'RETURN', 'ENDFUNCTION',
   'CALL', 'BYREF', 'BYVAL', 'INPUT', 'OUTPUT', 'AND', 'OR', 'NOT', 'TRUE', 'FALSE',
+  'OPENFILE', 'READFILE', 'WRITEFILE', 'CLOSEFILE', 'READ', 'WRITE', 'APPEND',
 ]);
 // 9618 built-in functions (from the pseudocode guide's function list)
 const BUILTINS = new Set(['MOD', 'DIV', 'LENGTH', 'MID', 'LEFT', 'RIGHT', 'UCASE', 'LCASE', 'TO_UPPER', 'TO_LOWER',
-  'NUM_TO_STR', 'STR_TO_NUM', 'IS_NUM', 'ASC', 'CHR', 'INT', 'RAND', 'ROUND']);
+  'NUM_TO_STR', 'STR_TO_NUM', 'IS_NUM', 'ASC', 'CHR', 'INT', 'RAND', 'ROUND', 'EOF']);
 const TYPES = ['INTEGER', 'REAL', 'CHAR', 'STRING', 'BOOLEAN', 'DATE'];
 const TYPE_RE = new RegExp(`^(?:(${TYPES.join('|')})|ARRAY\\[\\s*-?\\d+\\s*:\\s*-?\\d+\\s*(?:,\\s*-?\\d+\\s*:\\s*-?\\d+\\s*)?\\]\\s+OF\\s+(${TYPES.join('|')}))$`);
 
@@ -44,7 +45,11 @@ function stripLiterals(line) {
   return line.replace(/\/\/.*$/, '').replace(/"[^"]*"/g, '""').replace(/'[^']*'/g, "''");
 }
 
-function checkProgram(lines, label) {
+/**
+ * options.allowGlobals – a subroutine may use variables declared earlier in the main program
+ *   (allowed in 9618 pseudocode; used for official questions checked exactly as printed).
+ */
+function checkProgram(lines, label, options = {}) {
   const problems = [];
   const report = (n, msg) => problems.push(`${label} line ${n}: ${msg}\n      ${lines[n - 1] !== undefined ? lines[n - 1].trim() : ''}`);
 
@@ -64,7 +69,7 @@ function checkProgram(lines, label) {
     const line = raw.trim();
     if (!line) return;
     const code = stripLiterals(line);
-    const vars = scope ? scope.vars : globals;
+    const vars = scope && !options.allowGlobals ? scope.vars : (scope ? new Map([...globals, ...scope.vars]) : globals);
 
     // ---- rule 5: foreign syntax ----
     if (/==|!=|%|&&|\|\||\+=|-=|<-(?!\s*>)|\bELSEIF\b|\bELSE IF\b|\bENDFOR\b|\bEND IF\b|\bEND WHILE\b|\bprint\s*\(|\btrue\b|\bfalse\b/.test(code)) report(n, 'syntax from another language');
@@ -111,9 +116,10 @@ function checkProgram(lines, label) {
       if (!TYPE_RE.test(type)) report(n, `"${type}" is not a valid 9618 data type`);
       m[1].split(',').map((s) => s.trim()).forEach((name) => {
         if (!/^[A-Za-z_]\w*$/.test(name)) report(n, `invalid identifier "${name}"`);
-        if (vars.has(name)) report(n, `${name} is declared twice`);
+        const target = scope ? scope.vars : globals;
+        if (target.has(name)) report(n, `${name} is declared twice`);
         if (KEYWORDS.has(name) || BUILTINS.has(name)) report(n, `${name} is a reserved word`);
-        vars.set(name, type);
+        target.set(name, type);
       });
       return;
     }
@@ -210,8 +216,22 @@ if (require.main === module) {
   const ctx = {};
   vm.runInNewContext(fs.readFileSync(path.join(root, 'js/data/past-questions.js'), 'utf8') + ';this.Q = PAST_QUESTIONS;', ctx);
   for (const q of ctx.Q) {
+    if (q.kind === 'assembly') continue; // Paper 1 questions are checked by tools/check-assembly.js
     programs++;
-    problems.push(...checkProgram(q.code, q.id));
+    let code = q.code;
+    if (q.lineNumbers) {
+      // Join wrapped lines ('' number) onto the line above and drop omitted-line markers ('⋮').
+      code = [];
+      q.code.forEach((line, i) => {
+        const num = q.lineNumbers[i];
+        if (num === '⋮') return;
+        if (num === '') code[code.length - 1] += ' ' + line.trim();
+        else code.push(line);
+      });
+    }
+    const official = q.source && q.source.type === 'official';
+    problems.push(...checkProgram(code, q.id, { allowGlobals: official }));
+    if (q.lineNumbers && q.lineNumbers.length !== q.code.length) problems.push(`${q.id}: lineNumbers and code have different lengths`);
     if (q.answer.some((r) => r.length !== q.columns.length)) problems.push(`${q.id}: an answer row has the wrong number of cells`);
   }
 

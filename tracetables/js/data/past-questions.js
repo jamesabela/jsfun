@@ -19,6 +19,19 @@
    array      – optional 1D array shown above the code: { name, values }
    grid       – optional 2D array: { name, rows: [[...], [...]] }
    explanation – list of steps for the worked solution (plain text)
+   kind        – leave out for Paper 2 pseudocode; 'assembly' for Paper 1 (see the end of the list)
+   alternatives – other complete answers the practice marking should also accept
+                 (e.g. the full trace when a mark scheme leaves some rows out)
+   ascii       – [[value, 'character'], ...] shown as the paper's ASCII table
+
+   Optional fields, mainly for official questions copied exactly as printed:
+   lineNumbers – the paper's own line numbers, one per code line;
+                 '' = a wrapped line, '⋮' = lines the paper leaves out
+   codeNote    – a short note shown under the code
+   file        – a text file the question uses: { name, lines: [...] }
+   tableRows   – number of rows in the printed table (the blank table shows at least this many)
+   markScheme  – the published mark scheme's guidance, e.g. 'One mark for each column.'
+   answerNotes – notes shown under the completed table (e.g. optional values)
 
    This file is a .js file (not .json) so the site works when you
    simply double-click index.html – browsers block loading .json
@@ -26,6 +39,87 @@
    ========================================================= */
 
 const PAST_QUESTIONS = [
+  {
+    id: 'official-extract-4a',
+    title: 'Searching a text file with a function',
+    source: { type: 'official', paper: 'Paper 2', session: null, year: null, questionNumber: '4(a)' },
+    topics: ['File handling', 'String handling', 'Procedures and parameters', 'Loops'],
+    difficulty: 'Exam Standard',
+    marks: 5,
+    scenario: 'The following pseudocode contains a function that searches a text file for the string contained in the parameter Match.',
+    // Lines exactly as printed. lineNumbers keeps the paper's own numbering:
+    // '⋮' marks lines 02–09, which the paper leaves out, and '' marks a wrapped line.
+    code: [
+      'DECLARE MatchItems : ARRAY[1:100] OF STRING',
+      '',
+      'FUNCTION Extract(FileName : STRING, Match : STRING,',
+      '                 Signal : INTEGER) RETURNS BOOLEAN',
+      '',
+      '   DECLARE FileLine : INTEGER',
+      '   DECLARE Counter : INTEGER',
+      '   DECLARE FileData, SubMatch : STRING',
+      '   DECLARE Result : BOOLEAN',
+      '',
+      '   Counter ← 0',
+      '   FileLine ← 1',
+      '   Result ← FALSE',
+      '',
+      '   OPENFILE FileName FOR READ',
+      '',
+      '   WHILE NOT EOF(FileName) AND FileLine <= 100',
+      '      READFILE FileName, FileData',
+      '      SubMatch ← LEFT(FileData, LENGTH(Match))',
+      '      IF SubMatch = Match',
+      '         THEN',
+      '            MatchItems[Counter] ← FileData',
+      '            Counter ← Counter + 1',
+      '      ENDIF',
+      '      FileLine ← FileLine + 1',
+      '   ENDWHILE',
+      '',
+      '   CLOSEFILE FileName',
+      '   IF Counter >= Signal',
+      '      THEN',
+      '         Result ← TRUE',
+      '   ENDIF',
+      '   RETURN Result',
+      '',
+      'ENDFUNCTION',
+    ],
+    lineNumbers: [1, '⋮', 10, '', 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
+    codeNote: 'Lines 02 to 09 are not shown in the original question.',
+    file: { name: 'DATA.txt', lines: ['XD43668#23/11/19#DSCP', 'TG12367#24/01/19#MAHA', 'HD44356#24/11/19#MAHA', 'TG12367#24/11/19#GHFI'] },
+    instruction: 'Complete the trace table when the function is called using this statement: Present ← Extract("DATA.txt", "TG12367", 1)',
+    columns: ['FileLine', 'Counter', 'LEFT(FileData, LENGTH(Match))', 'SubMatch = Match', 'Result'],
+    givenRows: 0,
+    tableRows: 7, // the printed table has 7 rows
+    answer: [
+      ['1', '0', '', '', 'FALSE'],
+      ['2', '0', '"XD43668"', 'FALSE', ''],
+      ['3', '1', '"TG12367"', 'TRUE', ''],
+      ['4', '1', '"HD44356"', 'FALSE', ''],
+      ['5', '2', '"TG12367"', 'TRUE', 'TRUE'],
+    ],
+    markScheme: 'One mark for each column.',
+    answerNotes: [
+      'Each row shows FileLine after it has been increased on line 31, beside the values worked out from the line just read. This is the layout used in the mark scheme.',
+      'The mark scheme shows (FALSE) in brackets in the Result column on rows 2–4: repeating FALSE there is optional. The practice marking on this site accepts it either way.',
+      'The published mark scheme prints row 2 as "XD43688". The first line of DATA.txt begins "XD43668", so LEFT returns "XD43668", which is the value shown here.',
+    ],
+    explanation: [
+      'The function runs when it is called with FileName = "DATA.txt", Match = "TG12367" and Signal = 1.',
+      'Lines 17–19 set Counter = 0, FileLine = 1 and Result = FALSE. That is the first row.',
+      'LENGTH(Match) = LENGTH("TG12367") = 7, so LEFT(FileData, 7) is always the first 7 characters of the line read from the file.',
+      'Iteration 1 (line 23: not at end of file, and 1 <= 100): READFILE reads "XD43668#23/11/19#DSCP". LEFT gives "XD43668". SubMatch = Match is FALSE, so Counter stays 0. Line 31 sets FileLine = 2.',
+      'Iteration 2: reads "TG12367#24/01/19#MAHA". LEFT gives "TG12367", which matches, so the comparison is TRUE. Line 28 stores the line in MatchItems[Counter] and line 29 sets Counter = 1. FileLine = 3.',
+      'Iteration 3: reads "HD44356#24/11/19#MAHA". LEFT gives "HD44356"; FALSE. Counter stays 1. FileLine = 4.',
+      'Iteration 4: reads "TG12367#24/11/19#GHFI". LEFT gives "TG12367"; TRUE, so Counter = 2. FileLine = 5.',
+      'Back at line 23, EOF(FileName) is now TRUE, so NOT EOF(FileName) is FALSE and the loop ends. FileLine <= 100 is still TRUE, but AND needs both parts to be TRUE.',
+      'Line 35: Counter >= Signal → 2 >= 1 → TRUE, so line 37 sets Result = TRUE. The function returns TRUE, which is assigned to Present.',
+      'Watch out: SubMatch = Match is a condition, not a variable, so its column records TRUE or FALSE each time line 26 is evaluated.',
+      'Note: when Counter is 0, line 28 writes to MatchItems[0], which is outside the declared bounds ARRAY[1:100]. This does not affect the trace table.',
+    ],
+  },
   {
     id: 'sample-01',
     title: 'Counting values above a limit',
@@ -535,5 +629,403 @@ const PAST_QUESTIONS = [
       'Count = 5: Num = 3, which returns 1. Value = 1; output 1. The loop ends after Count = 5.',
       'Each call starts afresh with Num set to the value passed in. RETURN ends the function immediately and sends the value back to the line that called it.',
     ],
+  },
+
+  /* ===== Paper 1: assembly language =====
+     Fields: kind: 'assembly', program [{addr, label?, ins}], memory [{addr, label?, value}],
+     inputs (characters for IN), bits/format (8-bit binary), trace { ix, addresses, output }.
+     tools/check-assembly.js re-runs each program and checks the stored answer. */
+  {
+    "id": "official-p1-8a",
+    "kind": "assembly",
+    "title": "Direct, indirect and immediate addressing with a jump",
+    "source": {
+      "type": "official",
+      "paper": "Paper 1",
+      "session": null,
+      "year": null,
+      "questionNumber": "8(a)"
+    },
+    "topics": ["Addressing modes", "Compare and jump"],
+    "difficulty": "Intermediate",
+    "marks": 4,
+    "scenario": "The current contents of memory are shown.",
+    "program": [
+      { "addr": 200, "ins": "LDD 81" },
+      { "addr": 201, "ins": "INC ACC" },
+      { "addr": 202, "ins": "STO 83" },
+      { "addr": 203, "ins": "LDI 82" },
+      { "addr": 204, "ins": "CMP 83" },
+      { "addr": 205, "ins": "JPE 209" },
+      { "addr": 206, "ins": "LDD 83" },
+      { "addr": 207, "ins": "ADD #10" },
+      { "addr": 208, "ins": "JMP 210" },
+      { "addr": 209, "ins": "DEC ACC" },
+      { "addr": 210, "ins": "STO 81" },
+      { "addr": 211, "ins": "END" }
+    ],
+    "memory": [
+      { "addr": 80, "value": 10 },
+      { "addr": 81, "value": 8 },
+      { "addr": 82, "value": 80 },
+      { "addr": 83, "value": 81 }
+    ],
+    "trace": {
+      "ix": false,
+      "addresses": [80, 81, 82, 83],
+      "output": false
+    },
+    "instruction": "Trace the program currently in memory using the following trace table.",
+    "tableRows": 11,
+    "columns": ["Instruction address", "ACC", "80", "81", "82", "83"],
+    "groupHeader": {
+      "label": "Memory address",
+      "start": 2,
+      "count": 4
+    },
+    "givenRows": 1,
+    "answer": [
+      ["", "", "10", "8", "80", "81"],
+      ["200", "8", "", "", "", ""],
+      ["201", "9", "", "", "", ""],
+      ["202", "", "", "", "", "9"],
+      ["203", "10", "", "", "", ""],
+      ["204", "", "", "", "", ""],
+      ["206", "9", "", "", "", ""],
+      ["207", "19", "", "", "", ""],
+      ["208", "", "", "", "", ""],
+      ["210", "", "", "19", "", ""]
+    ],
+    "alternatives": [
+      [
+        ["", "", "10", "8", "80", "81"],
+        ["200", "8", "", "", "", ""],
+        ["201", "9", "", "", "", ""],
+        ["202", "", "", "", "", "9"],
+        ["203", "10", "", "", "", ""],
+        ["204", "", "", "", "", ""],
+        ["205", "", "", "", "", ""],
+        ["206", "9", "", "", "", ""],
+        ["207", "19", "", "", "", ""],
+        ["208", "", "", "", "", ""],
+        ["210", "", "", "19", "", ""],
+        ["211", "", "", "", "", ""]
+      ]
+    ],
+    "markScheme": "1 mark for each shaded section. The four sections are the rows for 200; 201–202; 203–206; and 207–210.",
+    "answerNotes": ["This is the answer as published. Instructions 205 (JPE 209) and 211 (END) are also executed, but the mark scheme does not list them. The printed table has only 10 rows for the trace, so the examiners did not expect a row for those two. The practice marking accepts your table with or without them.", "Memory address 82 is never changed. LDI 82 only reads it, as a pointer."],
+    "explanation": ["200: LDD 81 is direct addressing. Address 81 holds 8, so ACC = 8.", "201: INC ACC makes ACC = 9. 202: STO 83 stores 9 at address 83, replacing 81.", "203: LDI 82 is indirect addressing. Address 82 holds 80, so the value loaded is the contents of address 80: ACC = 10. (Not 80 – that would be direct addressing.)", "204: CMP 83 compares ACC (10) with the contents of address 83. That is now 9, because 202 changed it, not the original 81. 10 = 9 is False.", "205: JPE 209 jumps only if the compare was True. It was False, so execution continues at 206.", "206: LDD 83 loads 9. 207: ADD #10 adds the number 10 (# means a number, not address 10), so ACC = 19.", "208: JMP 210 jumps over 209, so DEC ACC is never executed.", "210: STO 81 stores 19 at address 81. 211: END stops the program.", "Common errors: using the old value 81 at instruction 204; treating LDI as direct addressing; treating #10 as an address; executing 209."]
+  },
+  {
+    "id": "official-p1-6ai",
+    "kind": "assembly",
+    "title": "Counting upper-case conversions with the index register",
+    "source": {
+      "type": "official",
+      "paper": "Paper 1",
+      "session": null,
+      "year": null,
+      "questionNumber": "6(a)(i)"
+    },
+    "topics": ["Index register", "Compare and jump", "Input and output"],
+    "difficulty": "Exam Standard",
+    "marks": 4,
+    "scenario": "The current contents of main memory and selected values from the ASCII character set are given.",
+    "program": [
+      { "addr": 75, "ins": "LDR #0" },
+      { "addr": 76, "ins": "LDD 100" },
+      { "addr": 77, "ins": "CMP #2" },
+      { "addr": 78, "ins": "JPE 91" },
+      { "addr": 79, "ins": "LDX 110" },
+      { "addr": 80, "ins": "SUB #32" },
+      { "addr": 81, "ins": "CMP #65" },
+      { "addr": 82, "ins": "JPN 86" },
+      { "addr": 83, "ins": "LDM #1" },
+      { "addr": 84, "ins": "ADD 101" },
+      { "addr": 85, "ins": "STO 101" },
+      { "addr": 86, "ins": "LDM #1" },
+      { "addr": 87, "ins": "ADD 100" },
+      { "addr": 88, "ins": "STO 100" },
+      { "addr": 89, "ins": "INC IX" },
+      { "addr": 90, "ins": "JMP 76" },
+      { "addr": 91, "ins": "LDD 101" },
+      { "addr": 92, "ins": "ADD #48" },
+      { "addr": 93, "ins": "OUT" },
+      { "addr": 94, "ins": "END" }
+    ],
+    "memory": [
+      { "addr": 100, "value": 1 },
+      { "addr": 101, "value": 0 },
+      { "addr": 110, "value": 97 },
+      { "addr": 111, "value": 98 },
+      { "addr": 112, "value": 97 }
+    ],
+    "ascii": [
+      [49, "1"],
+      [50, "2"],
+      [51, "3"],
+      [52, "4"],
+      [65, "A"],
+      [66, "B"],
+      [67, "C"],
+      [68, "D"]
+    ],
+    "trace": {
+      "ix": true,
+      "addresses": [100, 101, 110, 111, 112],
+      "output": true,
+      "outputLabel": "Output"
+    },
+    "instruction": "Trace the program currently in memory using the trace table.",
+    "columns": ["Instruction address", "ACC", "IX", "100", "101", "110", "111", "112", "Output"],
+    "groupHeader": {
+      "label": "Memory address",
+      "start": 3,
+      "count": 5
+    },
+    "givenRows": 1,
+    "answer": [
+      ["", "", "", "1", "0", "97", "98", "97", ""],
+      ["75", "", "0", "", "", "", "", "", ""],
+      ["76", "1", "", "", "", "", "", "", ""],
+      ["77", "", "", "", "", "", "", "", ""],
+      ["78", "", "", "", "", "", "", "", ""],
+      ["79", "97", "", "", "", "", "", "", ""],
+      ["80", "65", "", "", "", "", "", "", ""],
+      ["81", "", "", "", "", "", "", "", ""],
+      ["82", "", "", "", "", "", "", "", ""],
+      ["83", "1", "", "", "", "", "", "", ""],
+      ["84", "", "", "", "", "", "", "", ""],
+      ["85", "", "", "", "1", "", "", "", ""],
+      ["86", "", "", "", "", "", "", "", ""],
+      ["87", "2", "", "", "", "", "", "", ""],
+      ["88", "", "", "2", "", "", "", "", ""],
+      ["89", "", "1", "", "", "", "", "", ""],
+      ["90", "", "", "", "", "", "", "", ""],
+      ["76", "", "", "", "", "", "", "", ""],
+      ["77", "", "", "", "", "", "", "", ""],
+      ["78", "", "", "", "", "", "", "", ""],
+      ["91", "1", "", "", "", "", "", "", ""],
+      ["92", "49", "", "", "", "", "", "", ""],
+      ["93", "", "", "", "", "", "", "", "1"],
+      ["94", "", "", "", "", "", "", "", ""]
+    ],
+    "markScheme": "1 mark for each set of highlighted rows. The four sets are 75–78; 79–82; 83 to the second 78; and 91–94.",
+    "answerNotes": ["Blank ACC cells at 84, 86 and the second 76 are deliberate. Those instructions leave ACC holding the value it already had, so the mark scheme records no change. The practice marking also accepts the repeated value.", "Practice marking on this site gives 1 mark per correct column (6 here). The official mark scheme gives 4 marks, one per set of rows."],
+    "explanation": ["75: LDR #0 sets IX = 0. 76: LDD 100 loads 1.", "77–78: CMP #2 compares 1 with 2, which is False, so JPE 91 does not jump.", "79: LDX 110 uses indexed addressing: 110 + IX (0) = 110, which holds 97, so ACC = 97.", "80: SUB #32 gives 65. Subtracting 32 turns a lower-case letter's ASCII value ('a' = 97) into the upper-case one ('A' = 65).", "81–82: CMP #65 is True, so JPN 86 does not jump. 83: LDM #1 makes ACC = 1.", "84: ADD 101 adds the contents of 101, which is 0, so ACC stays 1 and the cell is blank. 85: STO 101 changes address 101 from 0 to 1.", "86: LDM #1 – ACC is already 1, so no change. 87: ADD 100 gives 1 + 1 = 2. 88: STO 100 changes address 100 to 2.", "89: INC IX makes IX = 1. 90: JMP 76 goes back to the start of the loop.", "76: LDD 100 loads 2, which ACC already holds, so the cell is blank. 77: CMP #2 is now True, so 78: JPE 91 jumps to 91.", "91: LDD 101 loads 1. 92: ADD #48 gives 49. 93: OUT outputs the character with ASCII value 49, which is '1' – write 1 in the Output column, not 49. 94: END.", "Address 100 works as a loop counter that starts at 1 and stops at 2. So only the character at address 110 is processed; addresses 111 and 112 are never read. Common error: carrying on to 111 and 112."]
+  },
+  {
+    "id": "p1-sample-01",
+    "kind": "assembly",
+    "title": "Outputting a countdown",
+    "source": {
+      "type": "sample",
+      "label": "Original sample question in Paper 1 style"
+    },
+    "topics": ["Input and output", "Compare and jump"],
+    "difficulty": "Intermediate",
+    "marks": 4,
+    "scenario": "The program and data are stored in main memory as shown. ASCII values: '0' to '9' are 48 to 57 and 'A' to 'Z' are 65 to 90.",
+    "program": [
+      { "addr": 100, "ins": "LDD 150" },
+      { "addr": 101, "ins": "ADD #48" },
+      { "addr": 102, "ins": "OUT" },
+      { "addr": 103, "ins": "LDD 150" },
+      { "addr": 104, "ins": "DEC ACC" },
+      { "addr": 105, "ins": "STO 150" },
+      { "addr": 106, "ins": "CMP #0" },
+      { "addr": 107, "ins": "JPN 101" },
+      { "addr": 108, "ins": "END" }
+    ],
+    "memory": [
+      { "addr": 150, "value": 3 }
+    ],
+    "trace": {
+      "ix": false,
+      "addresses": [150],
+      "output": true
+    },
+    "instruction": "Complete the trace table for the program. The first row shows the initial contents of memory address 150.",
+    "columns": ["Instruction address", "ACC", "150", "OUTPUT"],
+    "groupHeader": {
+      "label": "Memory address",
+      "start": 2,
+      "count": 1
+    },
+    "givenRows": 1,
+    "answer": [
+      ["", "", "3", ""],
+      ["100", "3", "", ""],
+      ["101", "51", "", ""],
+      ["102", "", "", "3"],
+      ["103", "3", "", ""],
+      ["104", "2", "", ""],
+      ["105", "", "2", ""],
+      ["106", "", "", ""],
+      ["107", "", "", ""],
+      ["101", "50", "", ""],
+      ["102", "", "", "2"],
+      ["103", "2", "", ""],
+      ["104", "1", "", ""],
+      ["105", "", "1", ""],
+      ["106", "", "", ""],
+      ["107", "", "", ""],
+      ["101", "49", "", ""],
+      ["102", "", "", "1"],
+      ["103", "1", "", ""],
+      ["104", "0", "", ""],
+      ["105", "", "0", ""],
+      ["106", "", "", ""],
+      ["107", "", "", ""],
+      ["108", "", "", ""]
+    ],
+    "explanation": ["100: LDD 150 loads the contents of address 150 (3) into ACC.", "101: ADD #48 adds the number 48, so ACC = 51. 51 is the ASCII value of the character '3'.", "102: OUT outputs the character whose ASCII value is in ACC, so the output is 3. OUT does not change ACC.", "103–105: LDD 150 reloads 3, DEC ACC makes it 2, and STO 150 stores 2 at address 150. STO changes memory, not ACC.", "106–107: CMP #0 compares ACC (2) with 0. The compare is False, so JPN 101 jumps back to 101. The instruction address column shows 101 next.", "The loop repeats: ACC = 2 + 48 = 50 → output 2, and address 150 becomes 1. Then ACC = 49 → output 1, and address 150 becomes 0.", "On the last pass CMP #0 is True (ACC = 0), so JPN does not jump. The next instruction is 108: END.", "Common errors: writing 51 in the OUTPUT column instead of the character 3, and leaving out the rows for CMP and JPN. Every instruction executed gets its own row, even when it changes nothing."]
+  },
+  {
+    "id": "p1-sample-02",
+    "kind": "assembly",
+    "title": "A look-up table with the index register",
+    "source": {
+      "type": "sample",
+      "label": "Original sample question in Paper 1 style"
+    },
+    "topics": ["Index register", "Input and output", "Compare and jump"],
+    "difficulty": "Advanced",
+    "marks": 4,
+    "scenario": "The program inputs digits and uses each one to look up a character stored from address 350. The input '#' ends the program. ASCII values: '0' to '9' are 48 to 57 and 'A' to 'Z' are 65 to 90.",
+    "program": [
+      { "addr": 300, "ins": "IN" },
+      { "addr": 301, "ins": "CMP #35" },
+      { "addr": 302, "ins": "JPE 308" },
+      { "addr": 303, "ins": "SUB #48" },
+      { "addr": 304, "ins": "MOV IX" },
+      { "addr": 305, "ins": "LDX 350" },
+      { "addr": 306, "ins": "OUT" },
+      { "addr": 307, "ins": "JMP 300" },
+      { "addr": 308, "ins": "END" }
+    ],
+    "memory": [
+      { "addr": 350, "value": 79 },
+      { "addr": 351, "value": 68 },
+      { "addr": 352, "value": 71 }
+    ],
+    "inputs": ["1", "0", "2", "#"],
+    "trace": {
+      "ix": true,
+      "addresses": [],
+      "output": true
+    },
+    "instruction": "Complete the trace table for the program when the following characters are input: '1', '0', '2', '#'. ASCII '#' is 35.",
+    "columns": ["Instruction address", "ACC", "IX", "OUTPUT"],
+    "groupHeader": null,
+    "givenRows": 0,
+    "answer": [
+      ["300", "49", "", ""],
+      ["301", "", "", ""],
+      ["302", "", "", ""],
+      ["303", "1", "", ""],
+      ["304", "", "1", ""],
+      ["305", "68", "", ""],
+      ["306", "", "", "D"],
+      ["307", "", "", ""],
+      ["300", "48", "", ""],
+      ["301", "", "", ""],
+      ["302", "", "", ""],
+      ["303", "0", "", ""],
+      ["304", "", "0", ""],
+      ["305", "79", "", ""],
+      ["306", "", "", "O"],
+      ["307", "", "", ""],
+      ["300", "50", "", ""],
+      ["301", "", "", ""],
+      ["302", "", "", ""],
+      ["303", "2", "", ""],
+      ["304", "", "2", ""],
+      ["305", "71", "", ""],
+      ["306", "", "", "G"],
+      ["307", "", "", ""],
+      ["300", "35", "", ""],
+      ["301", "", "", ""],
+      ["302", "", "", ""],
+      ["308", "", "", ""]
+    ],
+    "explanation": ["300: IN reads '1', so ACC holds its ASCII value, 49 – not the number 1.", "301–302: CMP #35 compares 49 with 35. The compare is False, so JPE 308 does not jump.", "303: SUB #48 turns the character code into the digit's value: 49 − 48 = 1.", "304: MOV IX copies ACC into the index register, so IX = 1. ACC still holds 1.", "305: LDX 350 forms the address 350 + IX = 351 and loads its contents, 68, into ACC.", "306: OUT outputs the character with ASCII value 68, which is 'D'. Then 307: JMP 300 goes back for the next input.", "'0' gives IX = 0, so LDX loads address 350 (79 = 'O'). '2' gives IX = 2, so it loads address 352 (71 = 'G'). The output is DOG.", "Finally IN reads '#' (35). CMP #35 is True, so JPE 308 jumps to END.", "Common error: LDX uses the value of IX at that moment, so update IX on the MOV row before working out the LDX address."]
+  },
+  {
+    "id": "p1-sample-03",
+    "kind": "assembly",
+    "title": "Counting 1 bits with AND and LSR",
+    "source": {
+      "type": "sample",
+      "label": "Original sample question in Paper 1 style"
+    },
+    "topics": ["Bit manipulation", "Compare and jump"],
+    "difficulty": "Exam Standard",
+    "marks": 4,
+    "scenario": "The program counts the number of bits set to 1 in the value stored at address 251 and stores the result at address 250. ACC and each memory location hold 8 bits. Write all values in binary.",
+    "program": [
+      { "addr": 200, "ins": "LDM #0" },
+      { "addr": 201, "ins": "STO 250" },
+      { "addr": 202, "ins": "LDD 251" },
+      { "addr": 203, "ins": "CMP #0" },
+      { "addr": 204, "ins": "JPE 212" },
+      { "addr": 205, "ins": "AND #1" },
+      { "addr": 206, "ins": "ADD 250" },
+      { "addr": 207, "ins": "STO 250" },
+      { "addr": 208, "ins": "LDD 251" },
+      { "addr": 209, "ins": "LSR #1" },
+      { "addr": 210, "ins": "STO 251" },
+      { "addr": 211, "ins": "JMP 202" },
+      { "addr": 212, "ins": "END" }
+    ],
+    "memory": [
+      { "addr": 250, "value": 9 },
+      { "addr": 251, "value": 3 }
+    ],
+    "bits": 8,
+    "format": "binary",
+    "trace": {
+      "ix": false,
+      "addresses": [250, 251],
+      "output": false
+    },
+    "instruction": "Complete the trace table for the program. The first row shows the initial contents of memory addresses 250 and 251.",
+    "columns": ["Instruction address", "ACC", "250", "251"],
+    "groupHeader": {
+      "label": "Memory address",
+      "start": 2,
+      "count": 2
+    },
+    "givenRows": 1,
+    "answer": [
+      ["", "", "00001001", "00000011"],
+      ["200", "00000000", "", ""],
+      ["201", "", "00000000", ""],
+      ["202", "00000011", "", ""],
+      ["203", "", "", ""],
+      ["204", "", "", ""],
+      ["205", "00000001", "", ""],
+      ["206", "", "", ""],
+      ["207", "", "00000001", ""],
+      ["208", "00000011", "", ""],
+      ["209", "00000001", "", ""],
+      ["210", "", "", "00000001"],
+      ["211", "", "", ""],
+      ["202", "", "", ""],
+      ["203", "", "", ""],
+      ["204", "", "", ""],
+      ["205", "", "", ""],
+      ["206", "00000010", "", ""],
+      ["207", "", "00000010", ""],
+      ["208", "00000001", "", ""],
+      ["209", "00000000", "", ""],
+      ["210", "", "", "00000000"],
+      ["211", "", "", ""],
+      ["202", "", "", ""],
+      ["203", "", "", ""],
+      ["204", "", "", ""],
+      ["212", "", "", ""]
+    ],
+    "explanation": ["200–201: LDM #0 and STO 250 reset the count at address 250 to 00000000, replacing its old value 00001001.", "202–204: LDD 251 loads 00000011. CMP #0 is False, so JPE 212 does not jump.", "205: AND #1 keeps only the right-most bit: 00000011 AND 00000001 = 00000001.", "206–207: ADD 250 adds the count, 00000000. ACC stays 00000001, so its cell on row 206 is left blank – only changes are recorded. STO 250 then stores 00000001.", "208–210: LDD 251 reloads 00000011. LSR #1 shifts one place right, giving 00000001, and STO 251 stores it. The bit already counted has been shifted out.", "211: JMP 202 goes back. Second pass: LDD 251 loads 00000001, which ACC already holds, so row 202 has no ACC value. 00000001 AND 1 = 00000001 (no change again). Adding the count gives 00000010, which is stored at 250. LSR #1 makes 00000000, which is stored at 251.", "202–204: LDD 251 loads 00000000. CMP #0 is now True, so JPE 212 jumps to END.", "Result: address 250 holds 00000010 (2), the number of 1 bits in 00000011.", "Common error: forgetting that AND changes ACC. After AND #1 the ACC holds only the last bit, so the value has to be reloaded with LDD 251 before shifting."]
   },
 ];

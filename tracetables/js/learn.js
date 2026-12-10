@@ -13,6 +13,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     pre.replaceWith(div.firstChild);
   });
   setUpDemo();
+  if (typeof runAssembly !== 'undefined') setUpAssembly();
 });
 
 /* ---------- 2. Step-through demo ----------
@@ -76,6 +77,63 @@ function drawDemo() {
     : 'Press <em>Next step</em> to begin. Inputs: 7, 2, 9.';
   document.getElementById('demo-back').disabled = demoStep === 0;
   document.getElementById('demo-next').disabled = demoStep === DEMO.steps.length;
+}
+
+/* ---------- 3. Paper 1 assembly (Part 5) ----------
+   Everything here is produced by the simulator in assembly.js,
+   so the examples always agree with the instruction set.        */
+const ASM_EXAMPLE = {
+  program: [{ addr: 100, ins: 'LDD 150' }, { addr: 101, ins: 'ADD 151' }, { addr: 102, ins: 'STO 152' }, { addr: 103, ins: 'END' }],
+  memory: [{ addr: 150, value: 12 }, { addr: 151, value: 30 }, { addr: 152, value: 0 }],
+  trace: { ix: false, addresses: [150, 151, 152], output: false },
+};
+const ASM_LOOP = {
+  program: [{ addr: 100, ins: 'LDD 151' }, { addr: 101, ins: 'DEC ACC' }, { addr: 102, ins: 'STO 151' }, { addr: 103, ins: 'CMP #0' }, { addr: 104, ins: 'JPN 100' }, { addr: 105, ins: 'END' }],
+  memory: [{ addr: 151, value: 3 }],
+};
+const ASM_DEMO = {
+  program: [{ addr: 100, ins: 'LDD 150' }, { addr: 101, ins: 'ADD #48' }, { addr: 102, ins: 'OUT' }, { addr: 103, ins: 'LDD 150' },
+    { addr: 104, ins: 'DEC ACC' }, { addr: 105, ins: 'STO 150' }, { addr: 106, ins: 'CMP #0' }, { addr: 107, ins: 'JPN 101' }, { addr: 108, ins: 'END' }],
+  memory: [{ addr: 150, value: 2 }],
+  trace: { ix: false, addresses: [150], output: true },
+};
+let asmDemo = null;
+let asmStep = 0;
+
+function setUpAssembly() {
+  document.getElementById('iset-table').innerHTML = renderInstructionSet();
+  // 5.2 worked example
+  document.getElementById('asm-example-code').innerHTML = renderAssemblyListing(ASM_EXAMPLE);
+  const ex = runAssembly(ASM_EXAMPLE);
+  renderTraceTable(document.getElementById('asm-example-table'), { columns: ex.columns, groupHeader: ex.groupHeader, answer: ex.rows, givenRows: 1 }, 'answer');
+  // 5.4 loop listing
+  document.getElementById('asm-loop-code').innerHTML = renderAssemblyListing(ASM_LOOP);
+  // 5.7 step-through demo
+  asmDemo = runAssembly(ASM_DEMO);
+  document.getElementById('asm-demo-code').innerHTML = renderAssemblyListing(ASM_DEMO) +
+    "<p style='color:var(--muted);font-size:0.9rem;margin-top:8px'>ASCII values: '0' to '9' are 48 to 57.</p>";
+  document.getElementById('asm-demo-next').addEventListener('click', () => { if (asmStep < asmDemo.steps.length) { asmStep++; drawAsmDemo(); } });
+  document.getElementById('asm-demo-back').addEventListener('click', () => { if (asmStep > 0) { asmStep--; drawAsmDemo(); } });
+  document.getElementById('asm-demo-reset').addEventListener('click', () => { asmStep = 0; drawAsmDemo(); });
+  drawAsmDemo();
+}
+
+function drawAsmDemo() {
+  const d = asmDemo;
+  const shownRows = d.rows.slice(0, 1 + asmStep);
+  renderTraceTable(document.getElementById('asm-demo-table'), { columns: d.columns.map((c) => c === 'Instruction address' ? 'Instr. address' : c), groupHeader: d.groupHeader, answer: shownRows, givenRows: 1 }, 'answer');
+  // Current register / memory values = the last value written in each column so far.
+  const latest = (c) => { for (let r = shownRows.length - 1; r >= 0; r--) if (shownRows[r][c] !== '') return shownRows[r][c]; return '?'; };
+  document.getElementById('asm-demo-vars').innerHTML = d.columns.slice(1, -1)
+    .map((name, i) => `<span class="var">${/^\d+$/.test(name) ? 'Address ' + name : name} = ${latest(i + 1)}</span>`).join('') +
+    `<span class="var">OUTPUT: ${d.outputs.slice(0, shownRows.filter((r) => r[d.columns.length - 1] !== '').length).join('') || '–'}</span>`;
+  const step = d.steps[asmStep - 1];
+  document.querySelectorAll('#asm-demo-code tr[data-addr]').forEach((tr) => tr.classList.toggle('current', !!step && Number(tr.dataset.addr) === step.addr));
+  document.getElementById('asm-demo-note').innerHTML = step
+    ? `<strong>Step ${asmStep} of ${d.steps.length} – address ${step.addr}, ${escapeHtml(step.ins)}:</strong> ${escapeHtml(step.note)}`
+    : 'Press <em>Next step</em> to begin. The first row of the table shows the starting contents of address 150.';
+  document.getElementById('asm-demo-back').disabled = asmStep === 0;
+  document.getElementById('asm-demo-next').disabled = asmStep === d.steps.length;
 }
 
 // Allow the developer check script to read the demo in Node.
