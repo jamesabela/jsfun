@@ -21,7 +21,7 @@
   <main class="container">
     <header class="page-header">
       <h1>Practice Generator</h1>
-      <p>Generate original trace table questions in the style of Cambridge 9618 Paper 2. Every answer key is produced by running the algorithm, so it is always consistent with the pseudocode.</p>
+      <p>Generate original trace table questions in the style of Cambridge 9618: <strong>Paper 2</strong> pseudocode or <strong>Paper 1</strong> assembly language. Every answer key is produced by running the program, so it always matches the code.</p>
     </header>
 
     <div class="notice">
@@ -30,6 +30,12 @@
 
     <!-- Settings -->
     <section class="card">
+      <div style="margin-bottom:16px" role="radiogroup" aria-label="Paper">
+        <div class="paper-switch">
+          <label><input type="radio" name="paper" value="2" checked> Paper 2 · Pseudocode</label>
+          <label><input type="radio" name="paper" value="1"> Paper 1 · Assembly language</label>
+        </div>
+      </div>
       <div class="settings">
         <div class="field">
           <label for="level">Difficulty</label>
@@ -42,13 +48,22 @@
         </div>
         <div class="field">
           <label>Topics <span style="font-weight:400;color:var(--muted)">(choose one or more)</span></label>
-          <div class="checks" id="topics">
+          <div class="checks topic-set" id="topics" data-paper="2">
             <label><input type="checkbox" value="variables"> Variables</label>
             <label><input type="checkbox" value="selection"> Selection</label>
             <label><input type="checkbox" value="loops"> Loops</label>
             <label><input type="checkbox" value="nested"> Nested loops</label>
             <label><input type="checkbox" value="arrays"> Arrays</label>
             <label><input type="checkbox" value="moddiv"> MOD / DIV</label>
+            <label><input type="checkbox" value="mixed" checked> Mixed concepts</label>
+          </div>
+          <div class="checks topic-set hidden" id="asm-topics" data-paper="1">
+            <label><input type="checkbox" value="addressing"> Addressing modes</label>
+            <label><input type="checkbox" value="arithmetic"> Arithmetic</label>
+            <label><input type="checkbox" value="jumps"> Compare and jump (loops)</label>
+            <label><input type="checkbox" value="indexed"> Index register</label>
+            <label><input type="checkbox" value="io"> Input and output</label>
+            <label><input type="checkbox" value="bitwise"> Bit manipulation</label>
             <label><input type="checkbox" value="mixed" checked> Mixed concepts</label>
           </div>
         </div>
@@ -76,9 +91,9 @@
       <p id="q-note" class="notice info hidden"></p>
       <p id="q-scenario"></p>
       <div id="q-array"></div>
-      <div class="grid-2">
+      <div class="grid-2" id="q-grid">
         <div>
-          <h3>Pseudocode</h3>
+          <h3 id="q-code-title">Pseudocode</h3>
           <div id="q-code"></div>
         </div>
         <div>
@@ -143,6 +158,8 @@
 
   <script src="js/common.js"></script>
   <script src="js/templates.js"></script>
+  <script src="js/assembly.js"></script>
+  <script src="js/assembly-templates.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/practice.js"></script>
 </body>

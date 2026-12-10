@@ -21,7 +21,7 @@
   <main class="container">
     <header class="page-header">
       <h1>How to Solve Trace Table Questions</h1>
-      <p>A short, structured guide for Cambridge 9618 Paper 2. Work through it in order the first time, then use the exam tips and checklist before every practice question.</p>
+      <p>A short, structured guide for Cambridge 9618: Parts 1–4 cover Paper 2 pseudocode, and Part 5 covers Paper 1 assembly language. Work through it in order the first time, then use the exam tips and checklist before every practice question.</p>
     </header>
 
     <div class="learn-layout">
@@ -55,6 +55,17 @@
           <li><a href="#termination">Loop termination</a></li>
           <li><a href="#losing">Why marks are lost</a></li>
           <li><a href="#checklist">Final checklist</a></li>
+        </ul>
+        <h3>5. Paper 1 assembly</h3>
+        <ul>
+          <li><a href="#asm-iset">The instruction set</a></li>
+          <li><a href="#asm-tables">Assembly trace tables</a></li>
+          <li><a href="#asm-modes">Addressing modes</a></li>
+          <li><a href="#asm-jumps">Compare and jump</a></li>
+          <li><a href="#asm-io">Input, output and ASCII</a></li>
+          <li><a href="#asm-bits">Bit manipulation</a></li>
+          <li><a href="#asm-demo">Try it: step through</a></li>
+          <li><a href="#asm-tips">Tips and checklist</a></li>
         </ul>
       </aside>
 
@@ -412,6 +423,133 @@ Total ← Total + Count</pre>
           </ul>
           <div class="btn-row"><a class="btn" href="practice.html">Put it into practice →</a></div>
         </section>
+
+        <!-- ============ PART 5: PAPER 1 ASSEMBLY ============ -->
+        <section class="card lesson" id="asm-iset">
+          <h2><span class="num-tag">5.1</span>The instruction set</h2>
+          <p>Paper 1 assembly questions use the instruction set below. Every practice and sample question on this site uses <strong>only</strong> these instructions. Note which operands each one accepts: for example, <code>LDM</code> and <code>CMP</code> take a denary <code>#n</code>, but <code>ADD</code>, <code>SUB</code>, <code>AND</code>, <code>OR</code> and <code>XOR</code> also accept binary (<code>B</code>) and hexadecimal (<code>&amp;</code>).</p>
+          <div id="iset-table"></div>
+        </section>
+
+        <section class="card lesson" id="asm-tables">
+          <h2><span class="num-tag">5.2</span>Assembly trace tables</h2>
+          <p>An assembly trace table follows the processor rather than variables. The usual columns are:</p>
+          <ul>
+            <li><strong>Instruction address</strong> – the address of each instruction as it is executed. Every instruction executed gets a new row, including <code>CMP</code>, jumps and <code>END</code>.</li>
+            <li><strong>ACC</strong> – write a value only when the accumulator's value <em>changes</em>. If an instruction leaves ACC holding the same number, for example <code>ADD</code> of a location holding 0, or loading a value it already has, leave the cell blank. Published mark schemes do the same.</li>
+            <li><strong>IX</strong> – the index register, when the program uses it.</li>
+            <li><strong>Memory address</strong> columns – one for each location the question asks you to track. Write a value only when <code>STO</code> changes it. The first row usually shows the starting contents.</li>
+            <li><strong>OUTPUT</strong> – the <em>character</em> produced by each <code>OUT</code>.</li>
+          </ul>
+          <p>Example: the program below adds two values and stores the result.</p>
+          <div class="grid-2">
+            <div id="asm-example-code"></div>
+            <div id="asm-example-table"></div>
+          </div>
+          <div class="tip" style="margin-top:12px"><strong>Key idea:</strong> after a jump, the next row's address is the jump target, not the next address in memory. Reading down the address column shows the exact path the program took.</div>
+        </section>
+
+        <section class="card lesson" id="asm-modes">
+          <h2><span class="num-tag">5.3</span>Addressing modes</h2>
+          <p>The same operand, 300, gives four different results depending on the addressing mode. Suppose memory holds the values below and IX = 1:</p>
+          <div class="two-col">
+            <table class="asm"><thead><tr><th>Address</th><th>Contents</th></tr></thead><tbody>
+              <tr class="data"><td>300</td><td>302</td></tr><tr class="data"><td>301</td><td>7</td></tr><tr class="data"><td>302</td><td>15</td></tr><tr class="data"><td>303</td><td>9</td></tr>
+            </tbody></table>
+            <table class="trace">
+              <thead><tr><th>Instruction</th><th>Mode</th><th>ACC becomes</th></tr></thead>
+              <tbody>
+                <tr><td class="static">LDM #300</td><td class="static">Immediate – the number itself</td><td class="static">300</td></tr>
+                <tr><td class="static">LDD 300</td><td class="static">Direct – contents of 300</td><td class="static">302</td></tr>
+                <tr><td class="static">LDI 300</td><td class="static">Indirect – 300 holds 302; contents of 302</td><td class="static">15</td></tr>
+                <tr><td class="static">LDX 300</td><td class="static">Indexed – contents of 300 + IX = 301</td><td class="static">7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="trap"><strong>Trap:</strong> <code>#</code> means "this number". <code>LDM #5</code> loads 5, but <code>LDD 5</code> loads whatever is stored at address 5. Indirect addressing (<code>LDI</code>, <code>CMI</code>) takes two look-ups.</div>
+          <p><code>LDR #n</code> sets IX directly, <code>MOV IX</code> copies ACC into IX, and <code>INC IX</code> / <code>DEC IX</code> change it by 1. <code>LDX</code> always uses the value IX holds at that moment.</p>
+        </section>
+
+        <section class="card lesson" id="asm-jumps">
+          <h2><span class="num-tag">5.4</span>Compare and jump</h2>
+          <ul>
+            <li><code>CMP</code> compares ACC with a number (<code>#n</code>) or with the contents of an address. <code>CMI</code> compares ACC with the contents of the address held at the given address. <strong>Neither changes ACC</strong> – write only the instruction address on those rows.</li>
+            <li><code>JPE</code> jumps if the last compare was True (equal). <code>JPN</code> jumps if it was False (not equal). They always use the <em>most recent</em> compare.</li>
+            <li><code>JMP</code> always jumps.</li>
+          </ul>
+          <p>This instruction set only tests for <em>equal</em> or <em>not equal</em>. That is why loops usually count down to 0, or count up until they equal a stored limit:</p>
+          <div id="asm-loop-code" style="margin-bottom:10px"></div>
+          <p>Address 151 holds a count. Each pass subtracts 1 and stores it. <code>CMP #0</code> then tests whether the count has reached 0, and <code>JPN 100</code> repeats the loop until it has.</p>
+          <div class="trap"><strong>Trap:</strong> when a <code>JPE</code> or <code>JPN</code> does not jump, the next row is the very next address. Writing the jump target by mistake sends the whole trace down the wrong path.</div>
+        </section>
+
+        <section class="card lesson" id="asm-io">
+          <h2><span class="num-tag">5.5</span>Input, output and ASCII</h2>
+          <ul>
+            <li><code>IN</code> puts the <strong>ASCII value</strong> of the key pressed into ACC. Inputting the character '7' gives 55, not 7.</li>
+            <li><code>OUT</code> outputs the <strong>character</strong> whose ASCII value is in ACC. In the OUTPUT column write the character (e.g. <code>A</code>), not the number 65. OUT does not change ACC.</li>
+            <li><code>SUB #48</code> turns a digit character into its value ('7' → 7), and <code>ADD #48</code> does the reverse.</li>
+            <li>Upper- and lower-case letters are 32 apart: 'a' is 97 and 'A' is 65, so <code>SUB #32</code> converts lower case to upper case.</li>
+          </ul>
+          <p>Useful values: 'A'–'Z' = 65–90, 'a'–'z' = 97–122, '0'–'9' = 48–57. Exam questions normally give the values you need.</p>
+        </section>
+
+        <section class="card lesson" id="asm-bits">
+          <h2><span class="num-tag">5.6</span>Bit manipulation</h2>
+          <p>These questions usually work in 8-bit binary. Line the bits up in columns and work one column at a time.</p>
+          <div class="two-col">
+            <table class="trace">
+              <thead><tr><th>Operation</th><th>Example</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td class="static">AND</td><td class="static">10110110 AND 00001111 = 00000110</td><td class="static">Keep (mask) chosen bits; clear the rest</td></tr>
+                <tr><td class="static">OR</td><td class="static">10100000 OR 00000011 = 10100011</td><td class="static">Set chosen bits to 1</td></tr>
+                <tr><td class="static">XOR</td><td class="static">10110110 XOR 11111111 = 01001001</td><td class="static">Flip chosen bits</td></tr>
+                <tr><td class="static">LSL #2</td><td class="static">00010110 → 01011000</td><td class="static">Shift left; zeros enter on the right (×4 if no 1 bits are lost)</td></tr>
+                <tr><td class="static">LSR #1</td><td class="static">00010110 → 00001011</td><td class="static">Shift right; zeros enter on the left (halve, ignoring the remainder)</td></tr>
+              </tbody>
+            </table>
+            <div>
+              <p>Operand formats: <code>#12</code> is denary, <code>B00001100</code> is binary and <code>&amp;0C</code> is hexadecimal. All three are the same number.</p>
+              <div class="trap"><strong>Trap:</strong> in an 8-bit register, bits shifted past the end are lost. <code>LSL #1</code> on 10000001 gives 00000010, not 100000010.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card lesson" id="asm-demo">
+          <h2><span class="num-tag">5.7</span>Try it: step through an assembly program</h2>
+          <p>This program outputs a countdown. Press <em>Next step</em> to execute one instruction at a time and watch the trace table fill in.</p>
+          <div class="grid-2">
+            <div id="asm-demo-code"></div>
+            <div>
+              <div id="asm-demo-table"></div>
+              <div class="demo-vars" id="asm-demo-vars"></div>
+              <p class="demo-note" id="asm-demo-note"></p>
+              <div class="btn-row">
+                <button class="btn secondary" id="asm-demo-back">◀ Back</button>
+                <button class="btn" id="asm-demo-next">Next step ▶</button>
+                <button class="btn secondary" id="asm-demo-reset">Restart</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card lesson" id="asm-tips">
+          <h2><span class="num-tag">5.8</span>Assembly tips and checklist</h2>
+          <p>These are general exam techniques, not official Cambridge marking rules.</p>
+          <ul class="checklist">
+            <li>Every instruction executed has its own row with its address, including CMP, JPE, JPN, JMP and END.</li>
+            <li>After a jump that is taken, the next address is the jump target. After one that is not taken, it is the next address.</li>
+            <li>CMP, CMI, STO, OUT and jumps do not change ACC.</li>
+            <li>STO changes a memory column, and nothing else.</li>
+            <li>A register or memory value is written only when it changes. Repeating an unchanged value is unnecessary.</li>
+            <li># means a number; no # means an address. LDI and CMI look up twice.</li>
+            <li>LDX uses the value of IX at that moment.</li>
+            <li>IN gives an ASCII value; OUT produces a character.</li>
+            <li>Binary values are written with all 8 bits, and bits shifted out are lost.</li>
+            <li>The loop ran the right number of times – count the repeated addresses.</li>
+          </ul>
+          <div class="btn-row"><a class="btn" href="practice.html">Practise Paper 1 questions →</a></div>
+        </section>
       </div>
     </div>
   </main>
@@ -419,6 +557,7 @@ Total ← Total + Count</pre>
   <footer class="site-footer">Trace Master 9618 · Independent revision site, not affiliated with Cambridge International.</footer>
 
   <script src="js/common.js"></script>
+  <script src="js/assembly.js"></script>
   <script src="js/learn.js"></script>
 </body>
 </html>
