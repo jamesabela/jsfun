@@ -1,7 +1,7 @@
 {
   "$schema": "./usefulresources.schema.json",
   "version": "1.0.0",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-30",
   "topics": [
     {
       "id": "general",
@@ -1589,6 +1589,19 @@
           "author": null,
           "tutorialVideo": null,
           "isExternal": true
+        },
+        {
+          "title": "GCSE Python Programming Practice",
+          "url": "https://onlinecompiler.io/python-programs/gcse",
+          "desc": "78 GCSE Computer Science Python programming tasks organised topic by topic — covering selection, loops, strings, lists, files, validation, searching, and sorting — with automated online checking. By OnlineCompiler.io (RunCode Inc.).",
+          "tag": "iGCSE",
+          "topics": [
+            "computing"
+          ],
+          "author": "OnlineCompiler.io (RunCode Inc.)",
+          "tutorialVideo": null,
+          "isExternal": true,
+          "dateAdded": "2026-12-30"
         },
         {
           "title": "KS3 Python Practice",
@@ -4388,6 +4401,19 @@
             "author": null,
             "tutorialVideo": null,
             "isExternal": true
+          },
+          {
+            "title": "GCSE Python Programming Practice",
+            "url": "https://onlinecompiler.io/python-programs/gcse",
+            "desc": "78 GCSE Computer Science Python programming tasks organised topic by topic — covering selection, loops, strings, lists, files, validation, searching, and sorting — with automated online checking. By OnlineCompiler.io (RunCode Inc.).",
+            "tag": "iGCSE",
+            "topics": [
+              "computing"
+            ],
+            "author": "OnlineCompiler.io (RunCode Inc.)",
+            "tutorialVideo": null,
+            "isExternal": true,
+            "dateAdded": "2026-12-30"
           },
           {
             "title": "KS3 Python Practice",
