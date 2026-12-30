@@ -66,6 +66,13 @@
       color: #1e293b;
     }
 
+    .brand-title {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+    }
+
     .mode-toggle-pill {
       display: flex;
       background: #f1f5f9;

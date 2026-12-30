@@ -36,6 +36,18 @@
       min-height: 100vh;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     /* ───── Hero Carousel ───── */
     .hero-carousel-container {
       max-width: 1024px;
@@ -606,6 +618,7 @@
 
   <!-- Hero Banner Carousel -->
   <header class="hero-carousel-container" aria-label="Featured Computing Resources">
+    <h1 class="sr-only">Computing Tools</h1>
     <div class="carousel-track-wrapper">
       <div class="carousel-slides" id="heroCarouselSlides">
         <!-- Slide 1: Python Code Lab -->

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'python-code-lab-v78';
+const CACHE_NAME = 'python-code-lab-v79';
 const APP_SHELL = [
   './pythoncopy.html',
   './privacy.html',

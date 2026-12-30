@@ -1,4 +1,4 @@
-window.pythonCopyVersion = 45;
+window.pythonCopyVersion = 46;
 let currentURL = '';
 let executionCancelled = false;
 let hasUnsavedChanges = false;
