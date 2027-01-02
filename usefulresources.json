@@ -1,7 +1,7 @@
 {
   "$schema": "./usefulresources.schema.json",
   "version": "1.0.0",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2027-01-02",
   "topics": [
     {
       "id": "general",
@@ -2365,6 +2365,20 @@
           "isExternal": true
         },
         {
+          "title": "Dyslexia & Special Education Glossary",
+          "url": "https://jamesabela.github.io/dyslexiadict/",
+          "desc": "An easy-to-read, printable glossary of dyslexia, reading instruction, and special education terms with plain-language definitions, US/UK regional filtering, and dyslexia-friendly font options.",
+          "tag": "Accessibility / All ages",
+          "topics": [
+            "english",
+            "general"
+          ],
+          "author": "James Abela",
+          "tutorialVideo": null,
+          "isExternal": false,
+          "dateAdded": "2027-01-02"
+        },
+        {
           "title": "Gemini Storybook",
           "url": "https://gemini.google/overview/storybook",
           "desc": "Create personalized, illustrated stories. Describe your idea and get a unique 10-page book with read-aloud narration.",
@@ -3231,6 +3245,27 @@
             "author": "James Abela",
             "tutorialVideo": null,
             "isExternal": true
+          }
+        ]
+      },
+      {
+        "category": "Support, Fluency & Accessibility",
+        "description": "Ticker tape focus readers, OpenDyslexic typography, AI reading coach, and text-to-speech tools.",
+        "tutorialVideo": null,
+        "tools": [
+          {
+            "title": "Dyslexia & Special Education Glossary",
+            "url": "https://jamesabela.github.io/dyslexiadict/",
+            "desc": "An easy-to-read, printable glossary of dyslexia, reading instruction, and special education terms with plain-language definitions, US/UK regional filtering, and dyslexia-friendly font options.",
+            "tag": "Accessibility / All ages",
+            "topics": [
+              "english",
+              "general"
+            ],
+            "author": "James Abela",
+            "tutorialVideo": null,
+            "isExternal": false,
+            "dateAdded": "2027-01-02"
           }
         ]
       },
@@ -5396,6 +5431,20 @@
             "author": null,
             "tutorialVideo": null,
             "isExternal": true
+          },
+          {
+            "title": "Dyslexia & Special Education Glossary",
+            "url": "https://jamesabela.github.io/dyslexiadict/",
+            "desc": "An easy-to-read, printable glossary of dyslexia, reading instruction, and special education terms with plain-language definitions, US/UK regional filtering, and dyslexia-friendly font options.",
+            "tag": "Accessibility / All ages",
+            "topics": [
+              "english",
+              "general"
+            ],
+            "author": "James Abela",
+            "tutorialVideo": null,
+            "isExternal": false,
+            "dateAdded": "2027-01-02"
           },
           {
             "title": "Gemini Storybook",
